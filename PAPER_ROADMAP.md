@@ -13,7 +13,7 @@ Paper: RemyDegenne/DeHeide2026Dynamic · LMLExplore b3bb02f8c364 · LMLRoadmaps 
 | R5 | Closed e-BH of e-processes at stopping times, and e-BH inside closed e-BH | exists | `ProbabilityTheory.controlsStoppedLoss_isMeanConsistent` | – | |
 | R6 | P-processes, their running infima, and their calibration into e-processes | exists | `ProbabilityTheory.IsPProcess.isEProcess_comp` | – | |
 | R7 | Test supermartingales as products of conditional e-variables, built from conditional laws | exists | `ProbabilityTheory.isTestSupermartingale_mul_prod` | – | |
-| R8 | Nondecreasing e-processes: validity at fixed times, at stopping times and of the supremum over time are equivalent | refactor | `ProbabilityTheory.IsEProcess.of_lintegral_iSup_le_one` | proved | `ForLMLExplore/EValues/EProcess/Monotone.lean` |
+| R8 | Nondecreasing e-processes: validity at fixed times, at stopping times and of the supremum over time are equivalent | refactor | `ProbabilityTheory.IsEProcess.of_lintegral_iSup_le_one` | PR #914 | `ForLMLExplore/EValues/EProcess/Monotone.lean` |
 | R9 | The Benjamini–Yekutieli p-to-e calibrator and the Benjamini–Yekutieli procedure as e-BH of the calibrated p-variables | target | EValues 8.2 | proved | `ForLMLExplore/EValues/MultipleTesting/BenjaminiYekutieli.lean`, `ForLMLExplore/EValues/MultipleTesting/Truncation.lean`, `ForLMLExplore/NumberTheory/Harmonic/Basic.lean` |
 | R10 | Projectively consistent collections: implied coherence, horizon closures and horizon invariance, adjusted running maxima | staged | S1 | proved | `ForLMLExplore/EValues/MultipleTesting/ProjectiveCollection.lean` |
 | R11 | Minimality of the canonical collections, and the canonical hulls as closure operators | staged | S2 | proved | `ForLMLExplore/EValues/MultipleTesting/ProjectiveCollection.lean`, `ForLMLExplore/EValues/MultipleTesting/CanonicalHull.lean` |
@@ -45,21 +45,16 @@ Paper: RemyDegenne/DeHeide2026Dynamic · LMLExplore b3bb02f8c364 · LMLRoadmaps 
   nondecreasing e-process.
 - R7: `HasCondDistrib.hasCondLaw` and `HasCondLaw.isCondEVar_comp` turn a conditional distribution
   given the past into a conditional e-variable.
-- R8: what is missing is the converse of the linked lemma for a nondecreasing process: an adapted
-  nondecreasing process is an e-process for a set of measures exactly when its supremum over time
-  has expectation at most `1` under every member, and exactly when its value at every fixed time
-  has. The null is any set of measures. The converse is monotone convergence, which
-  `IsEProcess.lintegral_iSup_comp_max_le_one` (`EValues/EProcess/Adjuster.lean`) and
-  `lintegral_iSup_trueNullProcess_le_one` (`EValues/MultipleTesting/DynamicEClosure.lean`) each
-  prove inline: the pull request states it once, in `EValues/EProcess/Basic.lean`, which both files
-  can import, and derives the two from it. The staged file states it for processes nondecreasing
-  quasi-surely: `isEVar_iSup_iff`, for sequences of e-variables, gives
-  `isEProcess_iff_isEVar_iSup`, `isEProcess_iff_forall_isEVar` and `IsEProcess.isEVar_iSup`; the
-  two inline proofs are applications of the last one (checked in Lean). Two lemmas are additional:
-  `IsEProcess.of_adapted`, the change of filtration, and `IsEProcess.ae_eq_of_ae_le`, from which the
-  remark after Definition 2.7 and Proposition B.3 follow. `isEProcess_iff_isEVar_iSup` uses the
-  linked lemma, which is in `EValues/EProcess/TimeUniform.lean`: the pull request moves that lemma
-  to `EValues/EProcess/Basic.lean` too. Fact B.2 needs nothing from this item: it is Mathlib's
+- R8: the linked lemma is one direction; its converse, for a process that is nondecreasing
+  quasi-surely, was missing. The null is any set of measures. The pull request states it once:
+  `isEVar_iSup_iff`, for sequences of e-variables, in `EValues/EVariable.lean`, and
+  `IsEProcess.isEVar_iSup`, `isEProcess_iff_isEVar_iSup` and `isEProcess_iff_forall_isEVar` in
+  `EValues/EProcess/Basic.lean`, where it also moves the linked lemma from
+  `EValues/EProcess/TimeUniform.lean`. Six proofs of LMLExplore that redid one of the two arguments
+  now use them. The staged file states these four with the same names and hypotheses, so the final
+  bump deletes its copies. Two lemmas are additional and stay here: `IsEProcess.of_adapted`, the
+  change of filtration, and `IsEProcess.ae_eq_of_ae_le`, from which the remark after Definition 2.7
+  and Proposition B.3 follow. Fact B.2 needs nothing from this item: it is Mathlib's
   `Supermartingale.setIntegral_le` with `integral_eq_iff_of_ae_le`.
 - R9: the target asks for the procedure as e-BH applied to `T (α / (ℓ_K * p i)) / α`, with `ℓ_K` the
   harmonic number and `T` LMLExplore's `eBHTruncation K`, derived from the e-closure principle of
