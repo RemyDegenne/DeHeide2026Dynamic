@@ -3,6 +3,22 @@
 
 This chapter follows \cite[\S\S 5--6, Appendix B.4]{dH26}.
 
+\begin{lemma}
+\label{lem:shared-control-factor}
+\lean{DeHeide2026Dynamic.lintegral_sharedControlFactor,
+  DeHeide2026Dynamic.lintegral_sharedControlFactor_le_one}
+\leanok
+For independent $X \sim N(\mu, 1)$ and $C \sim N(0, 1)$, and $Z = (X - C)/\sqrt 2$,
+$\E[\exp(\lambda Z - \lambda^2/2)] = \exp(\lambda \mu / \sqrt 2)$, which is at most $1$ when
+$\mu \le 0 \le \lambda$ \cite[proof of Proposition 5.1]{dH26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The exponential is a product of a function of $X$ and a function of $C$; apply the Gaussian moment
+generating function to each.
+\end{proof}
+
 \begin{proposition}
 \label{prop:shared-control}
 \lean{DeHeide2026Dynamic.proposition_5_1, DeHeide2026Dynamic.sharedControlProcess}
@@ -14,7 +30,11 @@ $Z_u = (X_u - C_u)/\sqrt 2$, is a test supermartingale in the global filtration
 \end{proposition}
 
 \begin{proof}
-The conditional moment generating function of $Z_u$ is $\exp(\lambda \mu / \sqrt 2 + \lambda^2/2)$.
+\uses{lem:shared-control-factor}
+\leanok
+Given the global past, the factor of each round since activation has expectation at most $1$ by
+Lemma~\ref{lem:shared-control-factor}, and the factors before activation are $1$: the process is a
+product of conditional e-variables.
 \end{proof}
 
 \begin{corollary}
@@ -27,6 +47,7 @@ Closed eBH of global coordinate e-processes controls simultaneous stopped FDR
 
 \begin{proof}
 \uses{thm:forward-stopped}
+\leanok
 Arithmetic means of e-processes for the intersection null are e-processes; Theorem 3.6 with
 $I_t$ the whole family.
 \end{proof}
@@ -41,7 +62,28 @@ Closed eBH of adjusted coordinates is setwise persistent, controls SupFDR and co
 
 \begin{proof}
 \uses{thm:forward-persistent}
-E-lifting; Theorem 3.7; LMLExplore's \texttt{isMeanConsistent\_eBH}.
+\leanok
+The adjusted running maximum of an e-process is an e-process (LMLExplore's e-lifting), nondecreasing
+in time, and so are the means; apply Theorem 3.7. The eBH rejection set is mean-consistent at every
+time (LMLExplore's \texttt{isMeanConsistent\_eBH}).
+\end{proof}
+
+\begin{lemma}
+\label{lem:closed-by-calibrator}
+\lean{DeHeide2026Dynamic.closedBYCalibrator_eq_byCalibrator}
+\leanok
+\uses{def:by-calibrator}
+The calibrator $q_{k,\alpha}(p) = k\,\indic\{h_k p \le \alpha\} / (\alpha(\lceil k h_k p / \alpha
+\rceil \vee 1))$ of \cite[Appendix B.4]{dH26} is the Benjamini--Yekutieli calibrator of
+Definition~\ref{def:by-calibrator}, for every $\alpha > 0$.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:by-calibrator-values}
+\leanok
+When $h_k p \le \alpha$, the least $j$ with $p \le \alpha j / (k h_k)$ is
+$\lceil k h_k p / \alpha \rceil \vee 1 \le k$, so that the truncated value is $k / j$ by
+Lemma~\ref{lem:by-calibrator-values}. Otherwise both sides are $0$.
 \end{proof}
 
 \begin{proposition}
@@ -53,8 +95,43 @@ closure is setwise persistent and controls SupFDR \cite[\S 6.3]{dH26}.
 \end{proposition}
 
 \begin{proof}
-\uses{thm:forward-persistent}
-\cite[Appendix B.4]{dH26}: $q_{k,\alpha}$ is a nonincreasing p-to-e calibrator; Theorem 3.7.
+\uses{lem:closed-by-calibrator, thm:persistent-closed-by}
+\leanok
+\cite[Appendix B.4]{dH26}: by Lemma~\ref{lem:closed-by-calibrator} it is the collection of
+Theorem~\ref{thm:persistent-closed-by}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:bh-two}
+\lean{DeHeide2026Dynamic.eBH_inv_nonempty_iff}
+\leanok
+For two hypotheses, BH at a level $\alpha \notin \{0, \infty\}$ makes a rejection exactly when one
+of the p-values is at most $\alpha / 2$ or both are at most $\alpha$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+These are the self-consistent sets of one and of two hypotheses.
+\end{proof}
+
+\begin{lemma}
+\label{lem:bh-stopping-processes}
+\lean{DeHeide2026Dynamic.BHStopping.isPProcess_pValue,
+  DeHeide2026Dynamic.BHStopping.indepFun_pValue, DeHeide2026Dynamic.BHStopping.isStoppingTime_time}
+\leanok
+Let $W \in \{0, 1, 2\}$ have probabilities $\alpha/2, \alpha/2, 1 - \alpha$ and $B_1, B_2$ be
+Bernoulli of parameter $\alpha/2$, all independent. The process $P_i$ that is $\alpha/2$ at time $i$
+when $W = i - 1$, $\alpha$ from time $3$ on when $B_i = 1$, and $1$ otherwise, is a p-process; $P_1$
+and $P_2$ are independent at every fixed time; and $W + 1$ is a stopping time
+\cite[\S 6.4]{dH26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The infimum of $P_i$ is at most $u < \alpha$ with probability at most $\alpha / 2$, when
+$u \ge \alpha / 2$, and at most $u \in [\alpha, 1)$ with probability at most
+$\alpha/2 + \alpha/2$. At time $2$ the process $P_1$ is constant, and at every other time $P_2$ is a
+function of $B_2$, while $P_1$ is a function of $(W, B_1)$.
 \end{proof}
 
 \begin{proposition}
@@ -67,5 +144,9 @@ time, give BH an FDR $\alpha + (1-\alpha)\alpha^2/4 > \alpha$ under the global n
 \end{proposition}
 
 \begin{proof}
-\cite[\S 6.4]{dH26}: the construction with $W \in \{A, B, N\}$ and Bernoulli $B_1, B_2$.
+\uses{lem:bh-two, lem:bh-stopping-processes}
+\leanok
+At the stopping time $W + 1$ of Lemma~\ref{lem:bh-stopping-processes}, BH makes a rejection exactly
+when $W \ne 2$ or $B_1 = B_2 = 1$, by Lemma~\ref{lem:bh-two}, an event of probability
+$\alpha + (1 - \alpha) \alpha^2 / 4$; every rejection is false.
 \end{proof}

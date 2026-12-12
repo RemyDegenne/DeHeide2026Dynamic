@@ -64,7 +64,10 @@ status:
     Phase 2: the setup chapter (2026-12-12): Proposition 2.9, the remark after Definition 2.7,
     Fact B.2 and Proposition B.3 are proved, with the library form of Proposition 2.9 in
     ForLMLExplore/EValues/EProcess/Monotone.lean.
-  sorry_count: 5
+    Round of 2026-12-12: Sections 5 and 6 are proved (Proposition 5.1, Corollaries 6.1 and 6.2, closed
+    BY of Section 6.3 and the counterexample of Section 6.4), with the library items R9 and R14, the
+    Benjamini-Yekutieli calibrator and closed BY.
+  sorry_count: 0
   sorry_in_definitions: 0
 
 automation:
@@ -244,29 +247,29 @@ alignment:
     - source: "prop:shared-control — Proposition 5.1"
       lean: "DeHeide2026Dynamic.proposition_5_1"
       module: "DeHeide2026Dynamic.DH2026.Proposition5_1"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "One arm and its control, with activation time at least 1; nothing assumed on the other arms."
     - source: "cor:stopped-cebh — Corollary 6.1"
       lean: "DeHeide2026Dynamic.corollary_6_1"
       module: "DeHeide2026Dynamic.DH2026.Corollary6_1"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
       note: "The consequence for selections is not stated."
     - source: "cor:persistent-cebh — Corollary 6.2"
       lean: "DeHeide2026Dynamic.corollary_6_2"
       module: "DeHeide2026Dynamic.DH2026.Corollary6_2"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "prop:closed-by — Section 6.3"
       lean: "DeHeide2026Dynamic.closed_by"
       module: "DeHeide2026Dynamic.DH2026.ClosedBY"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
-      note: "The containment of the BY rejection set is not stated."
+      note: "The containment of the BY rejection set is not stated; it is ProbabilityTheory.eBH_inv_div_harmonic_mem_eClosure_closedBYECollection."
     - source: "ex:bh-stopping — Section 6.4"
       lean: "DeHeide2026Dynamic.example_6_4"
       module: "DeHeide2026Dynamic.DH2026.Example6_4"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "BH is written as eBH of the inverse p-values."

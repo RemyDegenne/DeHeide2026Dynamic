@@ -6,6 +6,8 @@ Authors: Remy Degenne
 module
 
 public import DeHeide2026Dynamic.DH2026.Defs
+import DeHeide2026Dynamic.ForLMLExplore.EValues.MultipleTesting.DynamicEClosure
+import LMLExplore.EValues.MultipleTesting.OnlineEBH
 
 /-!
 # Corollary 6.1: stopped closed eBH
@@ -34,7 +36,8 @@ theorem corollary_6_1 {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι] [D
     (hM : ∀ i, IsEProcess (M i) ℱ {P | IsProbabilityMeasure P ∧ P ∈ H i}) (α : ℝ≥0∞) :
     ControlsStoppedLoss fdp α
       (dynamicEClosure fdp α (fun S t ω ↦ meanECollection (fun i ↦ M i t) S ω)
-        fun _ ↦ Finset.univ) H (fun _ ↦ Finset.univ) ℱ := by
-  sorry
+        fun _ ↦ Finset.univ) H (fun _ ↦ Finset.univ) ℱ :=
+  controlsStoppedLoss_dynamicEClosure monotone_const fdp_empty_left
+    (isDynamicECollection_meanECollection hM).of_isProbabilityMeasure ⟨fun _ _ _ ↦ by simp⟩
 
 end DeHeide2026Dynamic

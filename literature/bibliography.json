@@ -26,5 +26,60 @@
     },
     "identifiers": {"arxiv": "2409.19888"},
     "version": "v2"
+  },
+  "BY01": {
+    "uri": "https://doi.org/10.1214/aos/1013699998",
+    "citation": {
+      "id": "BY01",
+      "type": "article-journal",
+      "title": "The control of the false discovery rate in multiple testing under dependency",
+      "author": [{"family": "Benjamini", "given": "Yoav"}, {"family": "Yekutieli", "given": "Daniel"}],
+      "container-title": "The Annals of Statistics",
+      "volume": "29",
+      "issue": "4",
+      "page": "1165-1188",
+      "issued": {"date-parts": [[2001]]}
+    },
+    "identifiers": {"doi": "10.1214/aos/1013699998"}
+  },
+  "RW": {
+    "uri": "https://arxiv.org/abs/2410.23614",
+    "citation": {
+      "id": "RW",
+      "type": "article-journal",
+      "title": "Hypothesis testing with e-values",
+      "author": [{"family": "Ramdas", "given": "Aaditya"}, {"family": "Wang", "given": "Ruodu"}],
+      "container-title": "Foundations and Trends in Statistics",
+      "volume": "1",
+      "issued": {"date-parts": [[2025]]}
+    },
+    "identifiers": {"arxiv": "2410.23614"},
+    "version": "v6"
+  },
+  "WR22": {
+    "uri": "https://arxiv.org/abs/2009.02824",
+    "citation": {
+      "id": "WR22",
+      "type": "article-journal",
+      "title": "False discovery rate control with e-values",
+      "author": [{"family": "Wang", "given": "Ruodu"}, {"family": "Ramdas", "given": "Aaditya"}],
+      "container-title": "Journal of the Royal Statistical Society: Series B",
+      "volume": "84",
+      "issued": {"date-parts": [[2022]]}
+    },
+    "identifiers": {"arxiv": "2009.02824"},
+    "version": "v5"
+  },
+  "XSF+26": {
+    "uri": "https://arxiv.org/abs/2509.02517",
+    "citation": {
+      "id": "XSF+26",
+      "type": "article",
+      "title": "Bringing closure to false discovery rate control: a general principle for multiple testing",
+      "author": [{"family": "Xu", "given": "Ziyu"}, {"family": "Solari", "given": "Aldo"}, {"family": "Fischer", "given": "Lasse"}, {"family": "de Heide", "given": "Rianne"}, {"family": "Ramdas", "given": "Aaditya"}, {"family": "Goeman", "given": "Jelle"}],
+      "issued": {"date-parts": [[2026]]}
+    },
+    "identifiers": {"arxiv": "2509.02517"},
+    "version": "v3"
   }
 }

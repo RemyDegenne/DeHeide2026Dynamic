@@ -36,5 +36,10 @@ public import DeHeide2026Dynamic.DH2026.Theorem7_3
 public import DeHeide2026Dynamic.ForLMLExplore.EValues.EProcess.Monotone
 public import DeHeide2026Dynamic.ForLMLExplore.EValues.Merging.ProcessMerger
 public import DeHeide2026Dynamic.ForLMLExplore.EValues.Merging.ProjectiveFamily
+public import DeHeide2026Dynamic.ForLMLExplore.EValues.MultipleTesting.BenjaminiYekutieli
 public import DeHeide2026Dynamic.ForLMLExplore.EValues.MultipleTesting.CanonicalHull
+public import DeHeide2026Dynamic.ForLMLExplore.EValues.MultipleTesting.ClosedBY
+public import DeHeide2026Dynamic.ForLMLExplore.EValues.MultipleTesting.DynamicEClosure
 public import DeHeide2026Dynamic.ForLMLExplore.EValues.MultipleTesting.ProjectiveCollection
+public import DeHeide2026Dynamic.ForLMLExplore.EValues.MultipleTesting.Truncation
+public import DeHeide2026Dynamic.ForLMLExplore.NumberTheory.Harmonic.Basic

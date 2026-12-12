@@ -14,13 +14,13 @@ Paper: RemyDegenne/DeHeide2026Dynamic · LMLExplore b3bb02f8c364 · LMLRoadmaps 
 | R6 | P-processes, their running infima, and their calibration into e-processes | exists | `ProbabilityTheory.IsPProcess.isEProcess_comp` | – | |
 | R7 | Test supermartingales as products of conditional e-variables, built from conditional laws | exists | `ProbabilityTheory.isTestSupermartingale_mul_prod` | – | |
 | R8 | Nondecreasing e-processes: validity at fixed times, at stopping times and of the supremum over time are equivalent | refactor | `ProbabilityTheory.IsEProcess.of_lintegral_iSup_le_one` | proved | `ForLMLExplore/EValues/EProcess/Monotone.lean` |
-| R9 | The Benjamini–Yekutieli p-to-e calibrator and the Benjamini–Yekutieli procedure as e-BH of the calibrated p-variables | target | EValues 8.2 | todo | `ForLMLExplore/EValues/MultipleTesting/BenjaminiYekutieli.lean` |
+| R9 | The Benjamini–Yekutieli p-to-e calibrator and the Benjamini–Yekutieli procedure as e-BH of the calibrated p-variables | target | EValues 8.2 | proved | `ForLMLExplore/EValues/MultipleTesting/BenjaminiYekutieli.lean`, `ForLMLExplore/EValues/MultipleTesting/Truncation.lean`, `ForLMLExplore/NumberTheory/Harmonic/Basic.lean` |
 | R10 | Projectively consistent collections: implied coherence, horizon closures and horizon invariance, adjusted running maxima | staged | S1 | proved | `ForLMLExplore/EValues/MultipleTesting/ProjectiveCollection.lean` |
 | R11 | Minimality of the canonical collections, and the canonical hulls as closure operators | staged | S2 | proved | `ForLMLExplore/EValues/MultipleTesting/ProjectiveCollection.lean`, `ForLMLExplore/EValues/MultipleTesting/CanonicalHull.lean` |
 | R12 | Merging e-processes: the pointwise mergers of e-processes are the e-merging functions | staged | S3 | proved | `ForLMLExplore/EValues/Merging/ProcessMerger.lean` |
 | R13 | Families of e-merging functions that are consistent under neutral padding: weighted certificates, rigidity, the symmetric case, and the collections they generate | staged | S4 | proved | `ForLMLExplore/EValues/Merging/ProcessMerger.lean`, `ForLMLExplore/EValues/Merging/ProjectiveFamily.lean` |
-| R14 | Closed BY: the e-collection of size-dependent Benjamini–Yekutieli calibrators, at a fixed time and for p-processes | staged | S5 | todo | `ForLMLExplore/EValues/MultipleTesting/ClosedBY.lean` |
-| R15 | The shared-control process of one treatment arm, a test supermartingale in the global filtration | paper | | todo | `DH2026/Defs.lean`, `DH2026/Proposition5_1.lean` |
+| R14 | Closed BY: the e-collection of size-dependent Benjamini–Yekutieli calibrators, at a fixed time and for p-processes | staged | S5 | proved | `ForLMLExplore/EValues/MultipleTesting/ClosedBY.lean`, `ForLMLExplore/EValues/MultipleTesting/DynamicEClosure.lean` |
+| R15 | The shared-control process of one treatment arm, a test supermartingale in the global filtration | paper | | proved | `DH2026/Defs.lean`, `DH2026/Proposition5_1.lean` |
 
 ## Notes
 
@@ -63,14 +63,15 @@ Paper: RemyDegenne/DeHeide2026Dynamic · LMLExplore b3bb02f8c364 · LMLRoadmaps 
   `Supermartingale.setIntegral_le` with `integral_eq_iff_of_ae_le`.
 - R9: the target asks for the procedure as e-BH applied to `T (α / (ℓ_K * p i)) / α`, with `ℓ_K` the
   harmonic number and `T` LMLExplore's `eBHTruncation K`, derived from the e-closure principle of
-  EValues 8.1 with no separate proof. The port therefore defines the calibrator
-  `x ↦ eBHTruncation K (α / (ℓ_K * x)) / α`, proves `IsPToECalibrator` for every `K` and every
-  level `α ≤ ℓ_K` (its integral is the sum of `1 / (j * ℓ_K)` over `1 ≤ j ≤ K`), and proves that
-  e-BH of the calibrated p-variables at level `α` rejects the largest set `R` with
-  `p i ≤ α * #R / (K * ℓ_K)` for every `i ∈ R`. The paper only needs the calibrator. The frozen
-  `DeHeide2026Dynamic.closedBYCalibrator` is this calibrator written with a ceiling, for
-  `0 < α ≤ 1`: a lemma in `DH2026/` proves the equality (checked in exact arithmetic, not yet in
-  Lean).
+  EValues 8.1 with no separate proof. This is `byCalibrator K α`, with `ℓ_K` written
+  `ENNReal.ofReal (harmonic K)`: it turns p-variables into e-variables at every level
+  (`IsPVar.isEVar_byCalibrator_comp`), it is an `IsPToECalibrator` for `α ≤ ℓ_K`, of integral `1`
+  when `K ≠ 0` and `α ≠ 0`, and e-BH of the calibrated p-values is BH at level `α / ℓ_K`
+  (`eBH_byCalibrator_eq`), whose false discovery rate is at most `α * #N / K`
+  (`lintegral_fdp_eBH_inv_div_harmonic_le`). The additions of `Truncation.lean` and
+  `NumberTheory/Harmonic/Basic.lean` go to the LMLExplore files of the same names. The frozen
+  `DeHeide2026Dynamic.closedBYCalibrator` is this calibrator written with a ceiling:
+  `closedBYCalibrator_eq_byCalibrator`, in `DH2026/ClosedBY.lean`.
 - R10: EValues 8.1 cites Definitions 2.1–2.8 of [dH26], which include projective consistency
   (Definition 2.6), but none of its bullets asks for it or uses it, and the rest of the item is in
   no target: hence `staged`. LMLExplore's `isFutureCoherent_lossECollection`,
@@ -94,10 +95,15 @@ Paper: RemyDegenne/DeHeide2026Dynamic · LMLExplore b3bb02f8c364 · LMLRoadmaps 
   `weightedCertificate w x S` is `1 - ∑ i ∈ S, w i` plus LMLExplore's `weightedECollection`.
   `existsUnique_weight_of_le_padOne` is the rigidity; it only needs that padding one coordinate
   never decreases the value, the case of a singleton `B`.
-- R14: needs R9. For each fixed `S`, `isEProcess_meanECollection` applies to the p-processes
-  calibrated by the calibrator of size `#S`.
+- R14: needs R9. The e-collection is `closedBYECollection α p`, the case of the Benjamini–Yekutieli
+  calibrators of `calibratedECollection q p`, for any calibrators `q` indexed by the size of the set.
+  The results on closed BY hold at every level, since `byCalibrator` turns every p-variable into an
+  e-variable, and only the comparison with the Benjamini–Yekutieli procedure needs `α ∉ {0, ∞}`.
+  `IsDynamicECollection.of_isProbabilityMeasure` belongs to LMLExplore's `DynamicEClosure.lean`; it
+  also serves Corollaries 6.1 and 6.2.
 - R15: the definition is in the comparator challenges and stays as it is. The proof is R7 for the
-  factor `exp (l * Z - l ^ 2 / 2)` of each round, replaced by `1` before the activation.
+  factor `exp (l * Z - l ^ 2 / 2)` of each round (`sharedControlFactor`), replaced by `1` before the
+  activation; its mean, `exp (l * μ / √2)`, is `lintegral_sharedControlFactor`.
 
 ## Proposed targets
 

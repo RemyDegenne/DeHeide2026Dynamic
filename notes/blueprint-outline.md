@@ -104,7 +104,7 @@ calibrator `q_{k,α}` of Appendix B.4.
 | `prop:shared-control` | Proposition 5.1, for one arm and its control | `proposition_5_1` | Gaussian moment generating function under the conditional law |
 | `cor:stopped-cebh` | Corollary 6.1 | `corollary_6_1` | `meanECollection` is an e-process for the intersection null; Theorem 3.6 with `I = univ` |
 | `cor:persistent-cebh` | Corollary 6.2, with the eBH containment | `corollary_6_2` | e-lifting, Theorem 3.7, LMLExplore's eBH in closed eBH |
-| `prop:closed-by` | §6.3 and Appendix B.4: persistent closed BY | `closed_by` | BY calibrator is a p-to-e calibrator; Theorem 3.7 |
+| `prop:closed-by` | §6.3 and Appendix B.4: persistent closed BY | `closed_by` | the calibrator is `byCalibrator` (`closedBYCalibrator_eq_byCalibrator`); persistent closed BY of the library |
 | `ex:bh-stopping` | §6.4: stopped BH with fixed-time independence has FDR `α + (1 - α) α² / 4` | `example_6_4` | explicit construction; BH is `eBH` of the inverse p-values |
 
 ## Part II: library-shaped prerequisites
@@ -126,6 +126,15 @@ calibrator `q_{k,α}` of Appendix B.4.
 - `ForLMLExplore/EValues/Merging/ProjectiveFamily.lean`: the library forms of Theorem 4.8,
   Corollary 4.13, Proposition 4.7 and Corollary 4.10, for e-merging functions and in any universe,
   and the weighted self-consistent sets of online e-BH in the closure of the weighted certificates.
+- `ForLMLExplore/EValues/MultipleTesting/BenjaminiYekutieli.lean`, with additions to
+  `Truncation.lean` and `NumberTheory/Harmonic/Basic.lean`: the Benjamini–Yekutieli calibrator, and
+  the Benjamini–Yekutieli procedure as e-BH of the calibrated p-values (`def:by-calibrator`,
+  `lem:by-calibrator`, `thm:by-procedure`).
+- `ForLMLExplore/EValues/MultipleTesting/ClosedBY.lean`: the means of p-variables with calibrators
+  indexed by the size of the set, closed BY, its containment of BY and its persistent form
+  (`def:closed-by`, `thm:closed-by-improves`, `thm:persistent-closed-by`).
+- `ForLMLExplore/EValues/MultipleTesting/DynamicEClosure.lean`: only the probability measures of the
+  nulls matter in a dynamic intersection e-process collection.
 - `ForLMLExplore/EValues/EProcess/Monotone.lean`: Proposition 2.9 in library form, for processes
   that are nondecreasing quasi-surely: an e-process exactly when the values at fixed times, or the
   supremum over time, are e-variables, hence in every filtration to which the process is adapted;

@@ -356,3 +356,148 @@ A projectively consistent collection is future-extension coherent.
 \leanok
 Equality is a special case of the inequality.
 \end{proof}
+
+\section{The Benjamini--Yekutieli calibrator and closed BY}
+\label{sec:closed-by-library}
+
+Here $\ell_K = \sum_{j=1}^K 1/j$ is the harmonic number, and $T_K$ is the truncation to the grid
+$\{K/j \mid 1 \le j \le K\} \cup \{0\}$ of e-BH, LMLExplore's \texttt{eBHTruncation}
+\cite{WR22}. The p-variables and p-processes have any dependence.
+
+\begin{definition}
+\label{def:by-calibrator}
+\lean{ProbabilityTheory.byCalibrator}
+\leanok
+The Benjamini--Yekutieli calibrator for $K$ hypotheses at level $\alpha$ is
+$x \mapsto T_K(\alpha / (\ell_K x)) / \alpha$ \cite[Proposition 9.16]{RW}.
+\end{definition}
+
+\begin{lemma}
+\label{lem:by-calibrator-values}
+\lean{ProbabilityTheory.div_le_mul_byCalibrator_iff, ProbabilityTheory.antitone_byCalibrator,
+  ProbabilityTheory.byCalibrator_of_lt}
+\leanok
+\uses{def:by-calibrator}
+The calibrator is nonincreasing, vanishes where $\ell_K x > \alpha$, and for $1 \le j \le K$ and
+$0 < \alpha < \infty$ its value at $x$ is at least $K / (\alpha j)$ exactly when
+$x \le \alpha j / (K \ell_K)$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+A grid point is at most $T_K(y)$ exactly when it is at most $y$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:by-calibrator}
+\lean{ProbabilityTheory.IsPVar.isEVar_byCalibrator_comp,
+  ProbabilityTheory.IsPProcess.isEProcess_byCalibrator_comp,
+  ProbabilityTheory.isPToECalibrator_byCalibrator, ProbabilityTheory.lintegral_byCalibrator_eq_one}
+\leanok
+\uses{def:by-calibrator}
+The calibrator turns p-variables into e-variables and p-processes into e-processes. For
+$0 < \alpha \le \ell_K$ it is a p-to-e calibrator of integral $1$ on $[0, 1]$
+\cite[Proposition 9.16]{RW}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:by-calibrator-values}
+\leanok
+By the layer-cake formula of the truncation, with $c_j = \alpha j / (K \ell_K)$, the expectation of
+$T_K(\alpha / (\ell_K p))$ is $\Prob(p \le c_K) + \sum_{j=1}^{K-1} \frac{K}{j(j+1)} \Prob(p \le c_j)
+\le c_K + \sum_{j=1}^{K-1} \frac{K c_j}{j(j+1)} = \alpha$, with equality for a uniform $p$ when
+$\alpha \le \ell_K$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:by-procedure}
+\lean{ProbabilityTheory.isSelfConsistent_byCalibrator_iff, ProbabilityTheory.eBH_byCalibrator_eq,
+  ProbabilityTheory.lintegral_fdp_eBH_inv_div_harmonic_le}
+\leanok
+\uses{def:by-calibrator}
+For $K$ hypotheses, the sets self-consistent at level $\alpha$ for the calibrated p-values are the
+sets $R$ with $p_i \le \alpha \abs{R} / (K \ell_K)$ for every $i \in R$, so that e-BH of the
+calibrated p-values is the Benjamini--Yekutieli procedure, BH at level $\alpha / \ell_K$
+\cite[Proposition 9.16]{RW}. Its false discovery rate is at most $\alpha \abs{N} / K$, with $N$ the
+true nulls \cite[Theorem 1.3]{BY01}.
+\end{theorem}
+
+\begin{proof}
+\uses{lem:by-calibrator-values, lem:by-calibrator}
+\leanok
+Lemma~\ref{lem:by-calibrator-values} with $j = \abs{R}$; e-BH of e-variables controls the false
+discovery rate.
+\end{proof}
+
+\begin{definition}
+\label{def:closed-by}
+\lean{ProbabilityTheory.calibratedECollection, ProbabilityTheory.closedBYECollection}
+\leanok
+\uses{def:by-calibrator}
+The calibrated means $S \mapsto \frac{1}{\abs{S}} \sum_{i \in S} q_{\abs{S}}(p_i)$ for calibrators
+$q_k$, $k \ge 0$, and the e-collection of closed BY, for the Benjamini--Yekutieli calibrators at
+level $\alpha$ \cite[(13)]{XSF26}. Closed BY is its e-closure for the false discovery proportion.
+\end{definition}
+
+\begin{lemma}
+\label{lem:calibrated-collection}
+\lean{ProbabilityTheory.isECollection_calibratedECollection,
+  ProbabilityTheory.isEVar_closedBYECollection, ProbabilityTheory.isECollection_closedBYECollection,
+  ProbabilityTheory.isDynamicECollection_calibratedECollection,
+  ProbabilityTheory.isDynamicECollection_closedBYECollection,
+  ProbabilityTheory.monotone_calibratedECollection}
+\leanok
+\uses{def:closed-by}
+The calibrated means of p-variables form an e-collection \cite[Lemma 27]{XSF26}, and those of
+p-processes in a common filtration a dynamic intersection e-process collection, nondecreasing in time
+for nonincreasing p-processes.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:by-calibrator}
+\leanok
+For a fixed $S$ the calibrator is fixed: means of e-variables are e-variables, and means of
+e-processes are e-processes.
+\end{proof}
+
+\begin{theorem}
+\label{thm:closed-by-improves}
+\lean{ProbabilityTheory.lintegral_biSup_eClosure_closedBYECollection_le,
+  ProbabilityTheory.mem_eClosure_closedBYECollection,
+  ProbabilityTheory.eBH_inv_div_harmonic_mem_eClosure_closedBYECollection,
+  ProbabilityTheory.exists_univ_mem_eClosure_closedBYECollection}
+\leanok
+\uses{def:closed-by}
+Closed BY controls the false discovery rate at level $\alpha$ simultaneously over its members. It
+contains the self-consistent sets of the Benjamini--Yekutieli procedure, hence its rejection set, and
+for $K \ge 2$ some p-values make it contain the set of all hypotheses while the
+Benjamini--Yekutieli procedure rejects only $K - 1$ of them \cite[Theorem 28]{XSF26}.
+\end{theorem}
+
+\begin{proof}
+\uses{lem:calibrated-collection, lem:by-calibrator-values, thm:by-procedure}
+\leanok
+The e-closure principle gives the control. For $i \in R \cap S$, the threshold
+$\alpha \abs{R} / (K \ell_K)$ is at most $\alpha m / (\abs{S} \ell_{\abs{S}})$ with
+$m = \min(\abs{R}, \abs{S})$, so that $\alpha q_{\abs{S}}(p_i) / \abs{S} \ge 1 / m \ge 1 / \abs{R}$.
+For the strict inclusion, take one p-value equal to $\alpha$ and the others equal to $0$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:persistent-closed-by}
+\lean{ProbabilityTheory.controlsSupLoss_closedBYECollection,
+  ProbabilityTheory.monotone_dynamicEClosure_closedBYECollection,
+  ProbabilityTheory.controlsSupLoss_closedBYECollection_iInf}
+\leanok
+\uses{def:closed-by}
+Closed BY of nonincreasing p-processes in a common filtration is setwise persistent and controls the
+supremum over time of the false discovery proportion at level $\alpha$; in particular closed BY of the
+running infima of any p-processes does \cite[\S 6.3]{dH26}.
+\end{theorem}
+
+\begin{proof}
+\uses{lem:calibrated-collection}
+\leanok
+LMLExplore's persistent dynamic e-closure principle, for the time-monotone collection of
+Lemma~\ref{lem:calibrated-collection}.
+\end{proof}
