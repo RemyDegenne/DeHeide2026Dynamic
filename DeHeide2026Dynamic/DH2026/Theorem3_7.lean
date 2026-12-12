@@ -35,7 +35,8 @@ theorem theorem_3_7 (hI : Monotone I) (hE : IsDynamicECollection E H ℱ)
     (hcoh : IsFutureCoherent E I) (hmono : ∀ S : Finset ι, S.Nonempty → Monotone (E S))
     (α : ℝ≥0∞) :
     ControlsSupLoss fdp α (dynamicEClosure fdp α E I) H I ∧
-      Monotone (dynamicEClosure fdp α E I) := by
-  sorry
+      Monotone (dynamicEClosure fdp α E I) :=
+  ⟨controlsSupLoss_dynamicEClosure hI fdp_empty_left hE hcoh hmono,
+    monotone_dynamicEClosure hI fdp_empty_left (fun S R ↦ (fdp_inter_self S R).symm) hcoh hmono⟩
 
 end DeHeide2026Dynamic

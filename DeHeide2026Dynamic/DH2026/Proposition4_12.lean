@@ -37,6 +37,14 @@ theorem proposition_4_12 {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [DecidableEq
     IsDynamicECollection Et H ℱ ∧ (∀ S : Finset ι, S.Nonempty → Monotone (Et S)) ∧
       IsProjective Et I ℱ ∧ Monotone (dynamicEClosure fdp α Et I) ∧
       ControlsSupLoss fdp α (dynamicEClosure fdp α Et I) H I := by
-  sorry
+  intro Et
+  have hEt : Et = fun S t ω ↦ A (max 1 (partialSups (E S) t ω)) := by
+    ext S t ω
+    simp only [Et, partialSups_eq_biSup, iSup_apply]
+  rw [hEt]
+  exact ⟨hE.comp_max_partialSups hA, fun S _ ↦ hA.monotone_comp_max_partialSups (E S),
+    hproj.comp_max_partialSups hI hA, hproj.monotone_dynamicEClosure_comp_max_partialSups hI hA
+      fdp_empty_left fun S R ↦ (fdp_inter_self S R).symm,
+    hproj.controlsSupLoss_dynamicEClosure_comp_max_partialSups hE hI hA fdp_empty_left⟩
 
 end DeHeide2026Dynamic

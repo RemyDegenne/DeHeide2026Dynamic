@@ -35,7 +35,7 @@ variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [DecidableEq ι] {ℱ : Filt
 /-- **Horizon invariance** [dH26, Proposition 3.1]. -/
 theorem proposition_3_1 (hcoh : IsFutureCoherent E I) (α : ℝ≥0∞) {t : ℕ} {J : Finset ι}
     (hJ : I t ⊆ J) (ω : Ω) :
-    horizonClosure fdp α E I J t ω = dynamicEClosure fdp α E I t ω := by
-  sorry
+    horizonClosure fdp α E I J t ω = dynamicEClosure fdp α E I t ω :=
+  hcoh.horizonClosure_eq_dynamicEClosure hJ ω
 
 end DeHeide2026Dynamic

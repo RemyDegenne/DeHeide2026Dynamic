@@ -78,7 +78,7 @@ calibrator `q_{k,α}` of Appendix B.4.
 | `thm:forward-persistent` | Theorem 3.7 | `theorem_3_7` | `controlsSupLoss_dynamicEClosure`, `monotone_dynamicEClosure` |
 | `thm:char-stopped` | Theorem 3.10 | `theorem_3_10` | `controlsStoppedLoss_iff_exists_subset_dynamicEClosure` |
 | `thm:char-sup` | Theorem 3.11 | `theorem_3_11` | `controlsSupLoss_iff_exists_subset_dynamicEClosure` |
-| `thm:general-loss` | Theorem 3.12 (= B.1), forward and characterization parts | `theorem_3_12` | the same lemmas for `f` |
+| `thm:general-loss` | Theorem 3.12 (= B.1), forward and characterization parts | `theorem_3_12` | blocked (`notes/statement-corrections.md`); with locality, `dynamic_closure_of_local` |
 | `prop:persistent-equivalence` | Proposition 3.13 | `proposition_3_13` | `controlsSupLoss_of_monotone`, `ControlsSupLoss.controlsStoppedLoss` |
 | `thm:converse-stopped` | Theorem 7.1 | `theorem_7_1` | `ControlsStoppedLoss.isDynamicECollection_lossECollection` and companions |
 | `thm:converse-persistent` | Theorem 7.2 | `theorem_7_2` | the running versions |
@@ -113,7 +113,13 @@ calibrator `q_{k,α}` of Appendix B.4.
 
 - `ForLMLExplore/EValues/MultipleTesting/ProjectiveCollection.lean`: `IsProjective`,
   `horizonClosure`, `canonicalHull`, `runningCanonicalHull`, with their API; `IsProjective`
-  implies `IsFutureCoherent`.
+  implies `IsFutureCoherent`. Horizon invariance and the adjusted running maxima, for general losses
+  (`lem:horizon-invariance-loss`, `lem:adjusted-running-maxima`).
+- `ForLMLExplore/EValues/MultipleTesting/CanonicalHull.lean`: minimality of the canonical
+  collections, and the hulls: largest processes with the same losses, closure operators
+  (`canonicalHullOperator`, `runningCanonicalHullOperator`), dynamic e-closures of the canonical
+  collections (`lem:canonical-minimality`, `lem:hull-maximal`, `lem:hull-closure-operator`,
+  `lem:hull-eclosure`).
 - `ForLMLExplore/EValues/Merging/ProcessMerger.lean`: `IsProcessMerger`, its admissibility,
   `padOne`, `IsProjectiveMergerFamily`, `weightedCertificate`; the equivalence with
   `IsEMerging` (the library form of Theorem 4.2).

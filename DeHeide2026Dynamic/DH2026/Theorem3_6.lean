@@ -34,7 +34,7 @@ variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [DecidableEq ι] {ℱ : Filt
 /-- **The dynamic e-closure principle for stopped FDR** [dH26, Theorem 3.6]. -/
 theorem theorem_3_6 (hI : Monotone I) (hE : IsDynamicECollection E H ℱ)
     (hcoh : IsFutureCoherent E I) (α : ℝ≥0∞) :
-    ControlsStoppedLoss fdp α (dynamicEClosure fdp α E I) H I ℱ := by
-  sorry
+    ControlsStoppedLoss fdp α (dynamicEClosure fdp α E I) H I ℱ :=
+  controlsStoppedLoss_dynamicEClosure hI fdp_empty_left hE hcoh
 
 end DeHeide2026Dynamic

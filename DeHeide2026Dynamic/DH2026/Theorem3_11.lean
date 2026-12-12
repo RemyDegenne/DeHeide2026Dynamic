@@ -6,6 +6,7 @@ Authors: Remy Degenne
 module
 
 public import DeHeide2026Dynamic.DH2026.Defs
+public import DeHeide2026Dynamic.DH2026.Theorem3_7
 
 /-!
 # Theorem 3.11: the characterization for SupFDR
@@ -40,7 +41,9 @@ theorem theorem_3_11 (hI : Monotone I) (hα₀ : α ≠ 0) (hα : α ≠ ∞) (h
         (∀ S : Finset ι, S.Nonempty → Monotone (E S)) ∧
           ∀ t ω, C t ω ⊆ dynamicEClosure fdp α E I t ω) ∧
       ∀ E : Finset ι → ℕ → Ω → ℝ≥0∞, IsDynamicECollection E H ℱ → IsFutureCoherent E I →
-        (∀ S : Finset ι, S.Nonempty → Monotone (E S)) → Monotone (dynamicEClosure fdp α E I) := by
-  sorry
+        (∀ S : Finset ι, S.Nonempty → Monotone (E S)) → Monotone (dynamicEClosure fdp α E I) :=
+  ⟨controlsSupLoss_iff_exists_subset_dynamicEClosure hI hα₀ hα fdp_empty_left
+      (fun _ _ _ ↦ fdp_mono_left) hC hCI,
+    fun _ hE hcoh hmono ↦ (theorem_3_7 hI hE hcoh hmono α).2⟩
 
 end DeHeide2026Dynamic

@@ -6,6 +6,7 @@ Authors: Remy Degenne
 module
 
 public import DeHeide2026Dynamic.DH2026.Defs
+public import DeHeide2026Dynamic.ForLMLExplore.EValues.MultipleTesting.CanonicalHull
 
 /-!
 # §7.4: the canonical hulls are closure operators
@@ -40,7 +41,9 @@ theorem canonical_hull (hI : Monotone I) :
     (∀ C : ℕ → Ω → Set (Finset ι),
       canonicalHull fdp (canonicalHull fdp C I) I = canonicalHull fdp C I) ∧
     ∀ C : ℕ → Ω → Set (Finset ι),
-      runningCanonicalHull fdp (runningCanonicalHull fdp C I) I = runningCanonicalHull fdp C I := by
-  sorry
+      runningCanonicalHull fdp (runningCanonicalHull fdp C I) I = runningCanonicalHull fdp C I :=
+  ⟨fun _ hCI ↦ ⟨le_canonicalHull hCI, le_runningCanonicalHull hCI⟩, monotone_canonicalHull,
+    monotone_runningCanonicalHull, fun _ ↦ canonicalHull_canonicalHull,
+    fun _ ↦ runningCanonicalHull_runningCanonicalHull hI⟩
 
 end DeHeide2026Dynamic

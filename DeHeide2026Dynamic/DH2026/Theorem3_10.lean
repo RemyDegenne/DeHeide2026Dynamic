@@ -36,7 +36,8 @@ theorem theorem_3_10 (hI : Monotone I) (hα₀ : α ≠ 0) (hα : α ≠ ∞) (h
     (hCI : ∀ t ω, ∀ R ∈ C t ω, R ⊆ I t) :
     ControlsStoppedLoss fdp α C H I ℱ ↔ ∃ E : Finset ι → ℕ → Ω → ℝ≥0∞,
       IsDynamicECollection E H ℱ ∧ IsFutureCoherent E I ∧
-        ∀ t ω, C t ω ⊆ dynamicEClosure fdp α E I t ω := by
-  sorry
+        ∀ t ω, C t ω ⊆ dynamicEClosure fdp α E I t ω :=
+  controlsStoppedLoss_iff_exists_subset_dynamicEClosure hI hα₀ hα fdp_empty_left
+    (fun _ _ _ ↦ fdp_mono_left) hC hCI
 
 end DeHeide2026Dynamic

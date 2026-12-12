@@ -99,8 +99,9 @@ consistent collection, whose closure is setwise persistent and controls SupFDR
 \end{proposition}
 
 \begin{proof}
-\uses{thm:forward-persistent}
-LMLExplore's e-lifting \texttt{IsEProcess.isEProcess\_comp\_max\_partialSups}; projectivity at
+\leanok
+\uses{lem:adjusted-running-maxima}
+Lemma~\ref{lem:adjusted-running-maxima} for the FDP: LMLExplore's e-lifting \texttt{IsEProcess.isEProcess\_comp\_max\_partialSups}; projectivity at
 earlier times; Theorem~\ref{thm:forward-persistent}.
 \end{proof}
 

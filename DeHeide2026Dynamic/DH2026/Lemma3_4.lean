@@ -38,7 +38,9 @@ theorem lemma_3_4 (hI : Monotone I) (hE : IsDynamicECollection E H ℱ)
     (∀ τ : Ω → WithTop ℕ, IsStoppingTime ℱ τ → (∀ᵐ ω ∂P, τ ω ≠ ⊤) →
         ∫⁻ ω, stoppedValue (trueNullProcess E H I P) τ ω ∂P ≤ 1) ∧
       ((∀ S : Finset ι, S.Nonempty → Monotone (E S)) →
-        ∫⁻ ω, ⨆ t, trueNullProcess E H I P t ω ∂P ≤ 1) := by
-  sorry
+        ∫⁻ ω, ⨆ t, trueNullProcess E H I P t ω ∂P ≤ 1) :=
+  ⟨fun _ hτ hτ_top ↦ (isEProcess_trueNullProcess hI hE hcoh).lintegral_le_one_of_ae hτ hτ_top
+      (mem_singleton P),
+    lintegral_iSup_trueNullProcess_le_one hI hE hcoh⟩
 
 end DeHeide2026Dynamic

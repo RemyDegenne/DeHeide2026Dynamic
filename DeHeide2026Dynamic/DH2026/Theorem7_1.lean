@@ -37,7 +37,8 @@ theorem theorem_7_1 (hα₀ : α ≠ 0) (hα : α ≠ ∞) (hC : Adapted ℱ C)
     (hCI : ∀ t ω, ∀ R ∈ C t ω, R ⊆ I t) (h : ControlsStoppedLoss fdp α C H I ℱ) :
     IsDynamicECollection (lossECollection fdp α C I) H ℱ ∧
       IsFutureCoherent (lossECollection fdp α C I) I ∧
-      ∀ t ω, C t ω ⊆ dynamicEClosure fdp α (lossECollection fdp α C I) I t ω := by
-  sorry
+      ∀ t ω, C t ω ⊆ dynamicEClosure fdp α (lossECollection fdp α C I) I t ω :=
+  ⟨h.isDynamicECollection_lossECollection hα₀ (fun _ _ _ ↦ fdp_mono_left) hC hCI,
+    isFutureCoherent_lossECollection, subset_dynamicEClosure_lossECollection hα₀ hα hCI⟩
 
 end DeHeide2026Dynamic

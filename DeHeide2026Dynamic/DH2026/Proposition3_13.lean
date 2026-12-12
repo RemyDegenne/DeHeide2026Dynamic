@@ -39,6 +39,14 @@ theorem proposition_3_13 (hI : Monotone I) (hC : ∀ t, Measurable (C t))
         ∫⁻ ω, ⨆ R ∈ C t ω, fdp (activeTrueNulls H I P t) R ∂P ≤ α) ↔
         ControlsStoppedLoss fdp α C H I ℱ) ∧
       (ControlsStoppedLoss fdp α C H I ℱ ↔ ControlsSupLoss fdp α C H I) := by
-  sorry
+  have hsup (h : ∀ (P : Measure Ω) [IsProbabilityMeasure P] (t : ℕ),
+      ∫⁻ ω, ⨆ R ∈ C t ω, fdp (activeTrueNulls H I P t) R ∂P ≤ α) : ControlsSupLoss fdp α C H I :=
+    controlsSupLoss_of_monotone hI (fun S R ↦ (fdp_inter_self S R).symm) hC hCI hCmono h
+  have hfix (h : ControlsStoppedLoss fdp α C H I ℱ) (P : Measure Ω) [IsProbabilityMeasure P]
+      (t : ℕ) : ∫⁻ ω, ⨆ R ∈ C t ω, fdp (activeTrueNulls H I P t) R ∂P ≤ α := by
+    simpa only [stoppedValue_const] using
+      h.lintegral_le P (isStoppingTime_const ℱ t) (.of_forall fun _ ↦ WithTop.coe_ne_top)
+  exact ⟨⟨fun h ↦ (hsup h).controlsStoppedLoss, hfix⟩,
+    fun h ↦ hsup (hfix h), ControlsSupLoss.controlsStoppedLoss⟩
 
 end DeHeide2026Dynamic

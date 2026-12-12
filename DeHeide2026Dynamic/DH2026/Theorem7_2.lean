@@ -38,7 +38,9 @@ theorem theorem_7_2 (hI : Monotone I) (hα₀ : α ≠ 0) (hα : α ≠ ∞) (hC
     IsDynamicECollection (runningLossECollection fdp α C I) H ℱ ∧
       IsFutureCoherent (runningLossECollection fdp α C I) I ∧
       (∀ S : Finset ι, S.Nonempty → Monotone (runningLossECollection fdp α C I S)) ∧
-      ∀ t ω, C t ω ⊆ dynamicEClosure fdp α (runningLossECollection fdp α C I) I t ω := by
-  sorry
+      ∀ t ω, C t ω ⊆ dynamicEClosure fdp α (runningLossECollection fdp α C I) I t ω :=
+  ⟨h.isDynamicECollection_runningLossECollection hα₀ (fun _ _ _ ↦ fdp_mono_left) hC hCI,
+    isFutureCoherent_runningLossECollection hI, fun S _ ↦ monotone_runningLossECollection S,
+    subset_dynamicEClosure_runningLossECollection hα₀ hα hCI⟩
 
 end DeHeide2026Dynamic

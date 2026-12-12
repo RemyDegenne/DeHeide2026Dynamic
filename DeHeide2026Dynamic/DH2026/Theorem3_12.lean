@@ -12,10 +12,14 @@ public import DeHeide2026Dynamic.DH2026.Defs
 
 For a loss `f S R` that is nondecreasing in the configuration `S` of true nulls and zero when there
 is no true null, the forward principles for stopped and supremum losses and their necessary and
-sufficient forms hold with `f` in place of the FDP [dH26, Theorem 3.12]. The paper asks for bounded
-(`f ≤ 1`) and local (`f S R = f (S ∩ R) R`) losses, which the proofs do not use, but not that `f ∅ R
-= 0`; without it the theorem is false, see `notes/paper-errata.md`, E1. The minimality and
-canonical-hull parts of the theorem are `theorem_7_3` and `canonical_hull`, stated for the FDP.
+sufficient forms hold with `f` in place of the FDP [dH26, Theorem 3.12]. The paper asks for
+bounded (`f ≤ 1`) and local (`f S R = f (S ∩ R) R`) losses, but not that `f ∅ R = 0`; without it the
+theorem is false, see `notes/paper-errata.md`, E1. The minimality and canonical-hull parts of the
+theorem are `theorem_7_3` and `canonical_hull`, stated for the FDP.
+
+The statement below omits locality, and its claim of setwise persistence is false without it: see
+`notes/statement-corrections.md`. The counterexample and the proof of the statement with locality
+are in `DeHeide2026Dynamic.DH2026.Theorem3_12Correction`.
 
 ## References
 

@@ -25,6 +25,111 @@ The closure at a finite horizon $J$ \cite[(3.2)]{dH26}.
 The current and running canonical hulls \cite[(7.4)--(7.5)]{dH26}.
 \end{definition}
 
+\begin{lemma}
+\label{lem:projective-canonical}
+\lean{ProbabilityTheory.isProjective_lossECollection, ProbabilityTheory.isProjective_runningLossECollection, ProbabilityTheory.isProjective_arrivedECollection}
+\leanok
+\uses{def:projective}
+The canonical current and running collections of an adapted candidate family process of arrived
+hypotheses, and the collection of a fixed e-collection along arrivals, are projectively consistent.
+\end{lemma}
+
+\begin{proof}
+\leanok
+They only read $S \cap I_u$ for $u \le t$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:horizon-invariance-loss}
+\lean{ProbabilityTheory.IsFutureCoherent.horizonClosure_eq_dynamicEClosure}
+\leanok
+\uses{def:horizon-closure}
+For a coherent collection, any loss and any level, the closure at a finite horizon
+$J \supseteq I_t$ is the dynamic e-closure \cite[Proposition 3.1]{dH26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The constraints at the horizon $I_t$ are those of the dynamic e-closure and are among those at $J$;
+coherence gives the others.
+\end{proof}
+
+\begin{lemma}
+\label{lem:adjusted-running-maxima}
+\lean{ProbabilityTheory.IsDynamicECollection.comp_max_partialSups, ProbabilityTheory.IsProjective.comp_max_partialSups, ProbabilityTheory.IsProjective.monotone_dynamicEClosure_comp_max_partialSups, ProbabilityTheory.IsProjective.controlsSupLoss_dynamicEClosure_comp_max_partialSups}
+\leanok
+\uses{def:projective}
+For an adjuster $A$ and a projectively consistent dynamic intersection e-process collection, the
+processes $A(1 \vee \sup_{u \le t} E_u^S)$ form a projectively consistent and time-monotone one, whose
+closure is setwise persistent and controls the supremum loss \cite[Proposition 4.12]{dH26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:projective-coherent}
+LMLExplore's e-lifting; $E_u^S = E_u^{S \cap I_t}$ for $u \le t$, as $S \cap I_t \cap I_u = S \cap I_u$;
+the persistent closure principle of LMLExplore.
+\end{proof}
+
+\begin{lemma}
+\label{lem:canonical-minimality}
+\lean{ProbabilityTheory.IsFutureCoherent.lossECollection_le, ProbabilityTheory.IsFutureCoherent.runningLossECollection_le}
+\leanok
+For any loss, a coherent collection whose closure contains $\cC$ is at least the canonical current
+collection at the sets with an arrived hypothesis, and at least the running one if it is
+time-monotone and the loss vanishes without true null \cite[Theorem 7.3]{dH26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Containment gives $f_{S \cap I_t}(R) \le \alpha E_t^{S \cap I_t} \le \alpha E_t^S$ for every candidate
+$R$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:hull-maximal}
+\lean{ProbabilityTheory.le_canonicalHull_iff, ProbabilityTheory.biSup_canonicalHull, ProbabilityTheory.controlsStoppedLoss_canonicalHull_iff, ProbabilityTheory.controlsSupLoss_canonicalHull_iff, ProbabilityTheory.controlsSupLoss_runningCanonicalHull_iff}
+\leanok
+\uses{def:hull}
+The current hull of $\cC$ is the largest process of arrived hypotheses with the largest losses of
+$\cC$. It controls the loss, at stopping times or in supremum, exactly when $\cC$ does; the running
+hull controls the supremum loss exactly when $\cC$ does.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Taking the hull does not change the largest losses, and the active true nulls are arrived hypotheses.
+\end{proof}
+
+\begin{lemma}
+\label{lem:hull-closure-operator}
+\lean{ProbabilityTheory.canonicalHullOperator, ProbabilityTheory.runningCanonicalHullOperator, ProbabilityTheory.isClosed_canonicalHullOperator_iff}
+\leanok
+\uses{def:hull}
+For any loss, the current and running hulls are closure operators on the candidate family processes
+of sets of arrived hypotheses \cite[\S 7.4]{dH26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\cite[Appendix B.3]{dH26}: the hull contains the candidates and has the same loss profile.
+\end{proof}
+
+\begin{lemma}
+\label{lem:hull-eclosure}
+\lean{ProbabilityTheory.dynamicEClosure_lossECollection, ProbabilityTheory.dynamicEClosure_runningLossECollection, ProbabilityTheory.canonicalHull_const_univ}
+\leanok
+\uses{def:hull}
+At a level $\alpha \in (0, \infty)$, for a loss vanishing without true null, the hulls are the dynamic
+e-closures of the canonical collections; at a fixed time with all hypotheses present, the current
+hull is the e-closure of the normalized largest loss.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The level cancels, and the empty configuration gives no constraint.
+\end{proof}
+
 \begin{definition}
 \label{def:process-merger}
 \lean{ProbabilityTheory.IsProcessMerger}
@@ -198,10 +303,13 @@ weighted certificate is at least this weighted sum.
 
 \begin{lemma}
 \label{lem:projective-coherent}
+\lean{ProbabilityTheory.IsProjective.isFutureCoherent}
+\leanok
 \uses{def:projective}
 A projectively consistent collection is future-extension coherent.
 \end{lemma}
 
 \begin{proof}
+\leanok
 Equality is a special case of the inequality.
 \end{proof}

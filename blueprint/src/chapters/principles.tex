@@ -15,9 +15,19 @@ the dynamic e-closure \cite[Proposition 3.1]{dH26}.
 \end{proposition}
 
 \begin{proof}
-Constraints with $S \subseteq I_t$ are among those of the horizon; conversely
+\leanok
+\uses{lem:horizon-invariance-loss}
+Lemma~\ref{lem:horizon-invariance-loss} for the FDP: constraints with $S \subseteq I_t$ are among those of the horizon; conversely
 $\FDP_{S \cap I_t}(R) \le \alpha E_t^{S \cap I_t} \le \alpha E_t^S$ by coherence.
 \end{proof}
+
+\begin{definition}
+\label{def:coin-reveal}
+\lean{DeHeide2026Dynamic.fairCoin, DeHeide2026Dynamic.coinReveal}
+\leanok
+The space of the two counterexamples below: a fair coin on two outcomes, with $\cF_0$ trivial and the
+coin revealed at time $1$.
+\end{definition}
 
 \begin{proposition}
 \label{prop:coherence-necessary}
@@ -28,6 +38,8 @@ martingales whose dynamic e-closure at level $1/2$ has stopped FDR $1$ \cite[Pro
 \end{proposition}
 
 \begin{proof}
+\leanok
+\uses{def:coin-reveal}
 \cite[proof of Proposition 3.2]{dH26}: $\Omega = \{a, b\}$, $E^{\{1\}}_t = 2 \cdot \indic_a$,
 $E^{\{2\}}_t = E^{\{1,2\}}_t = 2 \cdot \indic_b$ for $t \ge 1$, and $\tau = 1$ on $a$, $2$ on $b$.
 \end{proof}
@@ -42,6 +54,7 @@ time-monotone \cite[Lemma 3.4]{dH26}.
 \end{lemma}
 
 \begin{proof}
+\leanok
 LMLExplore's \texttt{isEProcess\_trueNullProcess} and \texttt{lintegral\_iSup\_trueNullProcess\_le\_one};
 Fatou's lemma passes from bounded to almost surely finite stopping times.
 \end{proof}
@@ -55,6 +68,8 @@ $3/4$ \cite[Example 3.5]{dH26}.
 \end{proposition}
 
 \begin{proof}
+\leanok
+\uses{def:coin-reveal}
 \cite[Example 3.5]{dH26}, with the trivial $\cF_0$ forcing a stopping time to stop at $0$
 everywhere or nowhere.
 \end{proof}
@@ -69,6 +84,7 @@ For a coherent collection, the dynamic e-closure controls simultaneous stopped F
 \end{theorem}
 
 \begin{proof}
+\leanok
 LMLExplore's \texttt{controlsStoppedLoss\_dynamicEClosure}.
 \end{proof}
 
@@ -82,6 +98,7 @@ is setwise persistent \cite[Theorem 3.7]{dH26}.
 \end{theorem}
 
 \begin{proof}
+\leanok
 LMLExplore's \texttt{controlsSupLoss\_dynamicEClosure} and \texttt{monotone\_dynamicEClosure}.
 \end{proof}
 
@@ -95,6 +112,7 @@ e-closure of a coherent collection \cite[Theorem 3.10]{dH26}.
 \end{theorem}
 
 \begin{proof}
+\leanok
 LMLExplore's \texttt{controlsStoppedLoss\_iff\_exists\_subset\_dynamicEClosure}.
 \end{proof}
 
@@ -109,6 +127,7 @@ a coherent and time-monotone collection, whose closure is setwise persistent
 \end{theorem}
 
 \begin{proof}
+\leanok
 LMLExplore's \texttt{controlsSupLoss\_iff\_exists\_subset\_dynamicEClosure} and
 \texttt{monotone\_dynamicEClosure}.
 \end{proof}
@@ -123,6 +142,39 @@ vanishing condition, without which the theorem is false (erratum E1).
 \end{theorem}
 
 \begin{proof}
+\uses{lem:general-loss-local}
+Blocked: the Lean statement omits the locality $f_S(R) = f_{S \cap R}(R)$ of \cite[(3.15)]{dH26},
+without which the closure need not be setwise persistent, see
+Lemma~\ref{lem:persistence-needs-locality} and \texttt{notes/statement-corrections.md}. With
+locality, it is Lemma~\ref{lem:general-loss-local}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:persistence-needs-locality}
+\lean{DeHeide2026Dynamic.exists_not_monotone_dynamicEClosure}
+\leanok
+There are a loss $f \le 1$, nondecreasing in the true nulls and zero without true null, and a
+coherent and time-monotone dynamic intersection e-process collection, whose dynamic e-closure is
+not setwise persistent.
+\end{lemma}
+
+\begin{proof}
+\leanok
+$f_S(R) = \indic\{S \ne \emptyset\}$, the zero collection, and a hypothesis that arrives at time
+$1$: the empty rejection set is in the closure at time $0$ and not at time $1$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:general-loss-local}
+\lean{DeHeide2026Dynamic.dynamic_closure_of_local}
+\leanok
+For a loss nondecreasing in the true nulls, vanishing without true null and local, the forward
+principles, setwise persistence and the characterizations hold with that loss
+\cite[Theorem 3.12]{dH26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
 The LMLExplore lemmas used above, for the loss $f$.
 \end{proof}
 
@@ -135,6 +187,7 @@ SupFDR control are equivalent \cite[Proposition 3.13]{dH26}.
 \end{proposition}
 
 \begin{proof}
+\leanok
 LMLExplore's \texttt{controlsSupLoss\_of\_monotone} and \texttt{ControlsSupLoss.controlsStoppedLoss};
 deterministic stopping times.
 \end{proof}
@@ -148,6 +201,7 @@ closure contains $\cC$ \cite[Theorem 7.1]{dH26}.
 \end{theorem}
 
 \begin{proof}
+\leanok
 LMLExplore's \texttt{ControlsStoppedLoss.isDynamicECollection\_lossECollection},
 \texttt{isFutureCoherent\_lossECollection} and \texttt{subset\_dynamicEClosure\_lossECollection}.
 \end{proof}
@@ -161,6 +215,7 @@ whose closure contains $\cC$ \cite[Theorem 7.2]{dH26}.
 \end{theorem}
 
 \begin{proof}
+\leanok
 The running versions of the same LMLExplore lemmas.
 \end{proof}
 
@@ -174,7 +229,9 @@ most the collection, and the canonical running ones too if it is time-monotone
 \end{theorem}
 
 \begin{proof}
-Closure containment and coherence give $\FDP_{S \cap I_t}(R) \le \alpha E_t^S$ for every candidate;
+\leanok
+\uses{lem:canonical-minimality}
+Lemma~\ref{lem:canonical-minimality}: closure containment and coherence give $\FDP_{S \cap I_t}(R) \le \alpha E_t^S$ for every candidate;
 take the maximum, and for the running version use monotonicity.
 \end{proof}
 
@@ -188,5 +245,7 @@ processes of arrived hypotheses \cite[\S 7.4]{dH26}.
 \end{proposition}
 
 \begin{proof}
-\cite[Appendix B.3]{dH26}: the hull does not change the loss profile.
+\leanok
+\uses{lem:hull-closure-operator}
+Lemma~\ref{lem:hull-closure-operator}, following \cite[Appendix B.3]{dH26}: the hull does not change the loss profile.
 \end{proof}

@@ -289,7 +289,7 @@ dynamic e-closure of the weighted certificates, for the false discovery proporti
 lemma IsWeightedSelfConsistent.mem_dynamicEClosure_weightedCertificate {α : ℝ≥0∞} {t : ℕ} {ω : Ω}
     {R : Finset ι} (hR : IsWeightedSelfConsistent w (fun i ↦ M i t ω) α R) (hRI : R ⊆ I t) :
     R ∈ dynamicEClosure fdp α (fun S t ω ↦ weightedCertificate w (fun i ↦ M i t ω) S) I t ω :=
-  mem_dynamicEClosure.2 ⟨hRI, fun S _ _ ↦ (hR.fdp_le S).trans <| by
+  ProbabilityTheory.mem_dynamicEClosure.2 ⟨hRI, fun S _ _ ↦ (hR.fdp_le S).trans <| by
     gcongr
     exact sum_mul_le_weightedCertificate _ _ S⟩
 

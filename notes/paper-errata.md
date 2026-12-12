@@ -17,8 +17,9 @@ are numbered `E1`, `E2`, … and never renumbered.
   `α = 1/2` and `f ≡ 1`. Under `P` there is no true null, `α E^{\{1\}}_t = 1` almost surely, so the
   closure contains every set, and the loss at every time is `f_∅(R) = 1 > α`.
 - **Correction:** add `f_∅(R) = 0` for every `R`, which the FDP and the examples of the paper (the
-  family-wise error loss, weighted FDP losses) satisfy. The proofs then go through, and they use
-  neither the bound `f ≤ 1` nor locality (3.15) for the forward and characterization parts.
-- **Lean:** `DeHeide2026Dynamic.theorem_3_12` assumes `f ∅ R = 0` and monotonicity only.
+  family-wise error loss, weighted FDP losses) satisfy. The proofs then go through. They do not use
+  the bound `f ≤ 1`, and they use locality (3.15) only for the setwise persistence of the closure.
+- **Lean:** `DeHeide2026Dynamic.dynamic_closure_of_local` proves the forward and characterization
+  parts with `f ∅ R = 0`, monotonicity and locality.
 - **Kind:** missing hypothesis.
 - **Found:** phase-1 statement check, 2026-12-12.
