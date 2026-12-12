@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_canonical_hull",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "DeHeide2026Dynamic.canonical_hull"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

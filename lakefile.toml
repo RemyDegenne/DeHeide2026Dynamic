@@ -1,7 +1,7 @@
 # A paper project on top of LMLExplore. LMLExplore brings Mathlib, Tau Ceti and LML at the versions
 # it pins: never require them here, or at other revisions (`scripts/check-pins.sh` checks).
-name = "PaperLib"
-defaultTargets = ["PaperLib"]
+name = "DeHeide2026Dynamic"
+defaultTargets = ["DeHeide2026Dynamic"]
 lintDriver = "batteries/runLinter"
 
 [leanOptions]
@@ -25,7 +25,7 @@ name = "checkdecls"
 git = "https://github.com/PatrickMassot/checkdecls.git"
 
 [[lean_lib]]
-name = "PaperLib"
+name = "DeHeide2026Dynamic"
 
 # Comparator (https://github.com/leanprover/comparator) challenge and solution modules for the
 # headline results listed in formalization.yaml; see comparator/README.md. One library with a stub
@@ -39,4 +39,34 @@ leanOptions = { weak.linter.mathlibStandardSet = false, weak.linter.style.header
 globs = [
   "Comparator",
   "Solution",
+  "Challenge_proposition_2_9",
+  "Challenge_remark_2_7",
+  "Challenge_fact_B_2",
+  "Challenge_proposition_B_3",
+  "Challenge_proposition_3_1",
+  "Challenge_proposition_3_2",
+  "Challenge_lemma_3_4",
+  "Challenge_example_3_5",
+  "Challenge_theorem_3_6",
+  "Challenge_theorem_3_7",
+  "Challenge_theorem_3_10",
+  "Challenge_theorem_3_11",
+  "Challenge_theorem_3_12",
+  "Challenge_proposition_3_13",
+  "Challenge_theorem_7_1",
+  "Challenge_theorem_7_2",
+  "Challenge_theorem_7_3",
+  "Challenge_canonical_hull",
+  "Challenge_theorem_4_2",
+  "Challenge_proposition_4_7",
+  "Challenge_theorem_4_8",
+  "Challenge_corollary_4_10",
+  "Challenge_example_4_11",
+  "Challenge_proposition_4_12",
+  "Challenge_corollary_4_13",
+  "Challenge_proposition_5_1",
+  "Challenge_corollary_6_1",
+  "Challenge_corollary_6_2",
+  "Challenge_closed_by",
+  "Challenge_example_6_4",
 ]

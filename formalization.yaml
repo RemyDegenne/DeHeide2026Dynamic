@@ -5,55 +5,63 @@
 version: "v0.4"
 
 project:
-  name: "PAPERREPO"
+  name: "DeHeide2026Dynamic"
   description: >-
-    <One paragraph: which paper, which results, on which libraries (LMLExplore, and through it
-    LML, Tau Ceti and Mathlib), in which generality, and the two-phase plan (phase 1 sorry-ed
-    headline statements with comparator challenges, phase 2 proofs).>
+    A formalization of R. de Heide, "Dynamic e-closure for online hypotheses with any-time-valid
+    evidence: closure principles and projective mergers" (arXiv:2608.09927v1), on top of
+    LMLExplore and through it LML, Tau Ceti and Mathlib: nondecreasing e-processes, the dynamic
+    e-closure principles and their converses (the part LMLExplore already has, for general losses,
+    from which the paper's statements are derived), pointwise e-process mergers and their
+    cross-horizon rigidity, persistent projective adjustment, the shared-control construction,
+    closed eBH and closed BY at stopping times, the counterexamples, minimality and canonical
+    hulls. Phase 1: sorry-ed headline statements with comparator challenges; phase 2: proofs.
   authors:
-    - "PAPERAUTHOR"
+    - "Remy Degenne"
   responsible_maintainers:
-    - "PAPERAUTHOR"
+    - "Remy Degenne"
   license: "Apache-2.0"
-  repository: "https://github.com/PAPEROWNER/PAPERREPO"
-  blueprint: "https://PAPEROWNER.github.io/PAPERREPO/blueprint/"
+  repository: "https://github.com/RemyDegenne/DeHeide2026Dynamic"
+  blueprint: "https://RemyDegenne.github.io/DeHeide2026Dynamic/blueprint/"
 
 repository:
   role: "substantive-development"
 
 sources:
-  - title: "<Paper title>"
+  - title: "Dynamic e-closure for online hypotheses with any-time-valid evidence: closure principles and projective mergers"
     authors:
-      - "<Paper author>"
-    id: "<Venue year, paper number or arXiv id, with the revision whose numbering the citations use>"
-    type: "conference-paper"
-    location: "<Which results of the paper are formalized; see status.scope>"
+      - "Rianne de Heide"
+    id: "arXiv:2608.09927v1; citations use the numbering of v1"
+    type: "preprint"
+    location: "Sections 2-7 (numbered results and the counterexample of Section 6.4), with the appendix facts the main text states (Fact B.2, Proposition B.3, Appendices B.3-B.4); remarks and the finite example of Appendix B.1 are not formalized"
     relationship: "formalizes"
     license: ""
     author_endorsement: "not-contacted"
     note: >-
-      <Where the paper source lives (source/), that the blueprint is a derived artifact of this
-      project, and whether the formalizer is an author. Errors found in the paper are in
-      notes/paper-errata.md.>
+      The arXiv TeX source of v1 is in source/. The blueprint is a derived artifact of this
+      project. The formalizer is not an author of the paper. Errors found in the paper are in
+      notes/paper-errata.md.
 
 related_formalizations: []   # earlier or parallel formalizations of this paper, if any
 
 classification:
-  arxiv: ["<primary arXiv category>"]
+  arxiv: ["math.ST"]
   msc2020:
-    - "<MSC code>"   # <meaning>
+    - "62J15"   # Paired and multiple comparisons; multiple testing
+    - "62L10"   # Sequential statistical analysis
 
 status:
   scope: >-
-    <Phase 1: list every headline result with its Lean name and blueprint label.
-    Phase 2: what is proved, what is not, and the dated history of major changes.>
-  sorry_count: 0
+    Phase 1 (2026-12-12): 30 headline results stated with sorry, one file each in
+    DeHeide2026Dynamic/DH2026/, listed in alignment.statements with their blueprint labels.
+    Library-shaped definitions (projective consistency, horizon closure, canonical hulls,
+    pointwise e-process mergers, neutral padding, weighted certificates) are in ForLMLExplore/.
+  sorry_count: 30
   sorry_in_definitions: 0
 
 automation:
   methods:
     - method: "agent"
-      models: ["<the Claude models that wrote the code, e.g. claude-opus-5-5>"]
+      models: ["claude-opus-5-5"]
       framework: "Claude Code"
       tool_setup: >-
         The formalize-paper skill of the lml plugin
@@ -65,14 +73,15 @@ review:
   # unchecked until the phase-1 statement check; then self-assessed once the user has checked the
   # statements (author-verified when the user is an author of the paper), agent-reviewed while only
   # an agent has.
-  status: "unchecked"
-  reviewers: []
+  status: "agent-reviewed"
+  reviewers: ["claude-opus-5-5"]
   notes: >-
-    <Who checked the headline statements against the paper, and when. Comparator checks that the
-    project proves exactly them.>
+    The headline statements were checked against arXiv:2608.09927v1 by the agent that wrote them
+    (claude-opus-5-5), on 2026-12-12; the user chose agent review. The check found erratum E1 of
+    notes/paper-errata.md. Comparator checks that the project proves exactly them.
 
 alignment:
-  namespace: "PaperLib"
+  namespace: "DeHeide2026Dynamic"
   note: >-
     The full source-to-Lean map is the blueprint: each environment of blueprint/src/chapters/*.tex
     carries a \lean{} tag. Only the headline statements are repeated here. Each has its Literature
@@ -80,9 +89,175 @@ alignment:
     statement is more general), narrowMatch (the paper's is) or hasPart; and its entry in
     notes/paper-errata.md when the paper had to be corrected.
   statements:
-    - source: "<blueprint label> — <Theorem 1 of the paper>"
-      lean: "PaperLib.<name>"
-      module: "PaperLib.PaperResults.<File>"
+    - source: "prop:monotone-eprocess — Proposition 2.9"
+      lean: "DeHeide2026Dynamic.proposition_2_9"
+      module: "DeHeide2026Dynamic.DH2026.Proposition2_9"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Any null of measures; also states the equivalence with LMLExplore's IsEProcess."
+    - source: "rem:normalized-monotone — after Definition 2.7"
+      lean: "DeHeide2026Dynamic.remark_2_7"
+      module: "DeHeide2026Dynamic.DH2026.Remark2_7"
       status: "stated"
       relation: "exactMatch"
-      # erratum: "E1"
+    - source: "fact:monotone-supermartingale — Fact B.2"
+      lean: "DeHeide2026Dynamic.fact_B_2"
+      module: "DeHeide2026Dynamic.DH2026.FactB_2"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Any finite measure."
+    - source: "prop:nonadjuster — Proposition B.3"
+      lean: "DeHeide2026Dynamic.proposition_B_3"
+      module: "DeHeide2026Dynamic.DH2026.PropositionB_3"
+      status: "stated"
+      relation: "broadMatch"
+      note: "On every filtered probability space."
+    - source: "prop:horizon-invariance — Proposition 3.1"
+      lean: "DeHeide2026Dynamic.proposition_3_1"
+      module: "DeHeide2026Dynamic.DH2026.Proposition3_1"
+      status: "stated"
+      relation: "hasPart"
+      note: "The projective sentence is the definition of IsProjective."
+    - source: "prop:coherence-necessary — Proposition 3.2"
+      lean: "DeHeide2026Dynamic.proposition_3_2"
+      module: "DeHeide2026Dynamic.DH2026.Proposition3_2"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "lem:random-intersection — Lemma 3.4"
+      lean: "DeHeide2026Dynamic.lemma_3_4"
+      module: "DeHeide2026Dynamic.DH2026.Lemma3_4"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "ex:stopped-not-sup — Example 3.5"
+      lean: "DeHeide2026Dynamic.example_3_5"
+      module: "DeHeide2026Dynamic.DH2026.Example3_5"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "thm:forward-stopped — Theorem 3.6"
+      lean: "DeHeide2026Dynamic.theorem_3_6"
+      module: "DeHeide2026Dynamic.DH2026.Theorem3_6"
+      status: "stated"
+      relation: "hasPart"
+      note: "Any level in [0, ∞]; the consequence for selections is not stated."
+    - source: "thm:forward-persistent — Theorem 3.7"
+      lean: "DeHeide2026Dynamic.theorem_3_7"
+      module: "DeHeide2026Dynamic.DH2026.Theorem3_7"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Any level in [0, ∞]."
+    - source: "thm:char-stopped — Theorem 3.10"
+      lean: "DeHeide2026Dynamic.theorem_3_10"
+      module: "DeHeide2026Dynamic.DH2026.Theorem3_10"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Any level in (0, ∞)."
+    - source: "thm:char-sup — Theorem 3.11"
+      lean: "DeHeide2026Dynamic.theorem_3_11"
+      module: "DeHeide2026Dynamic.DH2026.Theorem3_11"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Any level in (0, ∞)."
+    - source: "thm:general-loss — Theorem 3.12"
+      lean: "DeHeide2026Dynamic.theorem_3_12"
+      module: "DeHeide2026Dynamic.DH2026.Theorem3_12"
+      status: "stated"
+      relation: "hasPart"
+      erratum: "E1"
+      note: "Forward and characterization parts, for losses vanishing without true null (missing in the paper) and nondecreasing; boundedness and locality not needed."
+    - source: "prop:persistent-equivalence — Proposition 3.13"
+      lean: "DeHeide2026Dynamic.proposition_3_13"
+      module: "DeHeide2026Dynamic.DH2026.Proposition3_13"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "thm:converse-stopped — Theorem 7.1"
+      lean: "DeHeide2026Dynamic.theorem_7_1"
+      module: "DeHeide2026Dynamic.DH2026.Theorem7_1"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Any level in (0, ∞)."
+    - source: "thm:converse-persistent — Theorem 7.2"
+      lean: "DeHeide2026Dynamic.theorem_7_2"
+      module: "DeHeide2026Dynamic.DH2026.Theorem7_2"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Any level in (0, ∞)."
+    - source: "thm:minimality — Theorem 7.3"
+      lean: "DeHeide2026Dynamic.theorem_7_3"
+      module: "DeHeide2026Dynamic.DH2026.Theorem7_3"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Any nonzero level."
+    - source: "prop:hull — Section 7.4"
+      lean: "DeHeide2026Dynamic.canonical_hull"
+      module: "DeHeide2026Dynamic.DH2026.CanonicalHull"
+      status: "stated"
+      relation: "hasPart"
+      note: "Extensive, monotone and idempotent; the fixed-point sentence is not stated."
+    - source: "thm:process-merger — Theorem 4.2"
+      lean: "DeHeide2026Dynamic.theorem_4_2"
+      module: "DeHeide2026Dynamic.DH2026.Theorem4_2"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Measurable maps on [0, ∞]^K compared at finite points, where the paper has increasing maps on [0, ∞)^K."
+    - source: "prop:projective-merger — Proposition 4.7"
+      lean: "DeHeide2026Dynamic.proposition_4_7"
+      module: "DeHeide2026Dynamic.DH2026.Proposition4_7"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Padding equality also at infinite arguments."
+    - source: "thm:rigidity — Theorem 4.8"
+      lean: "DeHeide2026Dynamic.theorem_4_8"
+      module: "DeHeide2026Dynamic.DH2026.Theorem4_8"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Mergers on [0, ∞]^S; coherence and the conclusion at finite points."
+    - source: "cor:weighted-projective — Corollary 4.10"
+      lean: "DeHeide2026Dynamic.corollary_4_10"
+      module: "DeHeide2026Dynamic.DH2026.Corollary4_10"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "ex:three-hypotheses — Example 4.11"
+      lean: "DeHeide2026Dynamic.example_4_11"
+      module: "DeHeide2026Dynamic.DH2026.Example4_11"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "prop:projective-adjustment — Proposition 4.12"
+      lean: "DeHeide2026Dynamic.proposition_4_12"
+      module: "DeHeide2026Dynamic.DH2026.Proposition4_12"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "cor:symmetric-no-go — Corollary 4.13"
+      lean: "DeHeide2026Dynamic.corollary_4_13"
+      module: "DeHeide2026Dynamic.DH2026.Corollary4_13"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Infinitely many hypotheses instead of countably infinitely many."
+    - source: "prop:shared-control — Proposition 5.1"
+      lean: "DeHeide2026Dynamic.proposition_5_1"
+      module: "DeHeide2026Dynamic.DH2026.Proposition5_1"
+      status: "stated"
+      relation: "closeMatch"
+      note: "One arm and its control, with activation time at least 1; nothing assumed on the other arms."
+    - source: "cor:stopped-cebh — Corollary 6.1"
+      lean: "DeHeide2026Dynamic.corollary_6_1"
+      module: "DeHeide2026Dynamic.DH2026.Corollary6_1"
+      status: "stated"
+      relation: "hasPart"
+      note: "The consequence for selections is not stated."
+    - source: "cor:persistent-cebh — Corollary 6.2"
+      lean: "DeHeide2026Dynamic.corollary_6_2"
+      module: "DeHeide2026Dynamic.DH2026.Corollary6_2"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "prop:closed-by — Section 6.3"
+      lean: "DeHeide2026Dynamic.closed_by"
+      module: "DeHeide2026Dynamic.DH2026.ClosedBY"
+      status: "stated"
+      relation: "hasPart"
+      note: "The containment of the BY rejection set is not stated."
+    - source: "ex:bh-stopping — Section 6.4"
+      lean: "DeHeide2026Dynamic.example_6_4"
+      module: "DeHeide2026Dynamic.DH2026.Example6_4"
+      status: "stated"
+      relation: "closeMatch"
+      note: "BH is written as eBH of the inverse p-values."

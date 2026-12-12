@@ -1,0 +1,61 @@
+\chapter{Setup: nondecreasing e-processes}
+\label{chap:setup}
+
+This chapter follows \cite[\S 2, Appendix B]{dH26}. The definitions of \cite[\S 2]{dH26}
+(Definitions 2.1--2.5 and 2.7) are LMLExplore's \texttt{ControlsStoppedLoss},
+\texttt{ControlsSupLoss}, \texttt{IsEProcess}, \texttt{IsDynamicECollection} and
+\texttt{IsFutureCoherent}; projective consistency (Definition 2.6) is
+Definition~\ref{def:projective}; setwise persistence (Definition 2.8) is monotonicity of the
+candidate family process.
+
+\begin{proposition}
+\label{prop:monotone-eprocess}
+\lean{DeHeide2026Dynamic.proposition_2_9}
+\leanok
+For a nonnegative adapted nondecreasing process $V$ and a null $H$, validity at every almost surely
+finite stopping time, $\E_P[V_t] \le 1$ for every $t$, and $\E_P[\sup_t V_t] \le 1$, for every
+$P \in H$, are equivalent \cite[Proposition 2.9]{dH26}.
+\end{proposition}
+
+\begin{proof}
+Deterministic times are stopping times; monotone convergence; $V_\tau \le \sup_t V_t$.
+\end{proof}
+
+\begin{proposition}
+\label{rem:normalized-monotone}
+\lean{DeHeide2026Dynamic.remark_2_7}
+\leanok
+\uses{prop:monotone-eprocess}
+A nondecreasing e-process with $V_0 = 1$ is almost surely $1$ at every time
+\cite[after Definition 2.7]{dH26}.
+\end{proposition}
+
+\begin{proof}
+$V_t \ge 1$ and $\E_P[V_t] \le 1$.
+\end{proof}
+
+\begin{proposition}
+\label{fact:monotone-supermartingale}
+\lean{DeHeide2026Dynamic.fact_B_2}
+\leanok
+An integrable supermartingale that is almost surely nondecreasing is almost surely constant
+\cite[Fact B.2]{dH26}.
+\end{proposition}
+
+\begin{proof}
+The increment is nonnegative with nonpositive conditional expectation.
+\end{proof}
+
+\begin{proposition}
+\label{prop:nonadjuster}
+\lean{DeHeide2026Dynamic.proposition_B_3}
+\leanok
+On every filtered probability space, $V_0 = 0$, $V_t = 1/2$ for $t \ge 1$ is a nonconstant
+nondecreasing e-process that is not $A(1 \vee \sup_{u \le t} E_u)$ for any adjuster $A$ and
+e-process $E$ with $E_0 = 1$ \cite[Proposition B.3]{dH26}.
+\end{proposition}
+
+\begin{proof}
+\uses{prop:monotone-eprocess}
+$A(1) = V_0 = 0$ and $A$ nondecreasing force $E_1 > 1$ everywhere, so $\E[E_1] > 1$.
+\end{proof}

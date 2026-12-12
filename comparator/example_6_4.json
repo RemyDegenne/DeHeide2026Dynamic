@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_example_6_4",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "DeHeide2026Dynamic.example_6_4"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

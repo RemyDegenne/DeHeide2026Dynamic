@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_lemma_3_4",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "DeHeide2026Dynamic.lemma_3_4"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

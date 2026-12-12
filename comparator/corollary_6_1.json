@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_corollary_6_1",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "DeHeide2026Dynamic.corollary_6_1"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

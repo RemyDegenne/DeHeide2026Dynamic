@@ -1,6 +1,6 @@
-# Paper roadmap: <title of the paper>
+# Paper roadmap: Dynamic e-closure for online hypotheses with any-time-valid evidence
 
-Paper: PAPEROWNER/PAPERREPO · LMLExplore none · LMLRoadmaps none · Refreshed never
+Paper: RemyDegenne/DeHeide2026Dynamic · LMLExplore none · LMLRoadmaps none · Refreshed never
 
 ## Items
 

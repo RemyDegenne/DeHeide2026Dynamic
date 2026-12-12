@@ -1,14 +1,14 @@
 {
-  "PAPERKEY": {
-    "uri": "",
+  "dH26": {
+    "uri": "https://arxiv.org/abs/2608.09927",
     "citation": {
-      "id": "PAPERKEY",
+      "id": "dH26",
       "type": "article",
-      "title": "<title of the paper>",
-      "author": [{"family": "<family name>", "given": "<given name>"}],
+      "title": "Dynamic e-closure for online hypotheses with any-time-valid evidence: closure principles and projective mergers",
+      "author": [{"family": "de Heide", "given": "Rianne"}],
       "issued": {"date-parts": [[2026]]}
     },
-    "identifiers": {},
-    "version": ""
+    "identifiers": {"arxiv": "2608.09927"},
+    "version": "v1"
   }
 }

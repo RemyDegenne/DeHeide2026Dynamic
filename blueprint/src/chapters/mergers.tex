@@ -1,0 +1,108 @@
+\chapter{Admissible e-process mergers across growing horizons}
+\label{chap:mergers}
+
+This chapter follows \cite[\S 4]{dH26}.
+
+\begin{theorem}
+\label{thm:process-merger}
+\lean{DeHeide2026Dynamic.theorem_4_2}
+\leanok
+\uses{def:process-merger}
+A measurable map is an arbitrary-dependence e-merging function exactly when it is a pointwise
+e-process merger; the admissible ones agree and are the weighted means
+$\lambda_0 + \sum_k \lambda_k x_k$ with $\sum_{k \ge 0} \lambda_k = 1$ \cite[Theorem 4.2]{dH26}.
+\end{theorem}
+
+\begin{proof}
+\cite[proof of Theorem 4.2]{dH26}: stopped values of e-processes are e-values; conversely, embed
+e-values as processes equal to $1$ at time $0$ and constant from time $1$, on the space of the
+joint law. Wang's characterization is LMLExplore's \texttt{IsEMerging.exists\_le\_add\_sum\_mul}.
+\end{proof}
+
+\begin{proposition}
+\label{prop:projective-merger}
+\lean{DeHeide2026Dynamic.proposition_4_7}
+\leanok
+\uses{def:projective-merger-family, def:projective}
+A neutral-padding projective merger family applied to coordinate e-processes equal to $1$ before
+arrival gives a projectively consistent dynamic intersection e-process collection
+\cite[Proposition 4.7]{dH26}.
+\end{proposition}
+
+\begin{proof}
+Definition 4.1 for the intersection null; dormant coordinates equal $1$ and padding is neutral.
+\end{proof}
+
+\begin{theorem}
+\label{thm:rigidity}
+\lean{DeHeide2026Dynamic.theorem_4_8}
+\leanok
+\uses{def:process-merger}
+A coherent family of admissible pointwise mergers is $F_S(x) = 1 + \sum_{i \in S} w_i (x_i - 1)$ for
+unique global weights with $\sum_i w_i \le 1$, read from the singletons, and is projective
+\cite[Theorem 4.8]{dH26}.
+\end{theorem}
+
+\begin{proof}
+\uses{thm:process-merger}
+Theorem~\ref{thm:process-merger} gives horizon-specific weights; padding and coherence give
+$\sum_{i \in B} (w_{i,S} - w_{i,B})(x_i - 1) \ge 0$ for every $x$, so the differences vanish.
+\end{proof}
+
+\begin{corollary}
+\label{cor:weighted-projective}
+\lean{DeHeide2026Dynamic.corollary_4_10}
+\leanok
+\uses{def:weighted-certificate}
+For global weights with total mass at most $1$, the weighted certificates of coordinate
+e-processes equal to $1$ before arrival form a projectively consistent dynamic intersection
+e-process collection, under arbitrary dependence \cite[Corollary 4.10]{dH26}.
+\end{corollary}
+
+\begin{proof}
+\uses{prop:projective-merger, thm:process-merger}
+The weighted means are pointwise mergers (LMLExplore's \texttt{isEMerging\_add\_sum\_mul} and
+Theorem~\ref{thm:process-merger}); Proposition~\ref{prop:projective-merger}.
+\end{proof}
+
+\begin{proposition}
+\label{ex:three-hypotheses}
+\lean{DeHeide2026Dynamic.example_4_11}
+\leanok
+\uses{def:weighted-certificate}
+The horizon effect with three hypotheses \cite[Example 4.11]{dH26}.
+\end{proposition}
+
+\begin{proof}
+Arithmetic.
+\end{proof}
+
+\begin{proposition}
+\label{prop:projective-adjustment}
+\lean{DeHeide2026Dynamic.proposition_4_12}
+\leanok
+\uses{def:projective}
+Adjusted running maxima of a projectively consistent collection form a time-monotone projectively
+consistent collection, whose closure is setwise persistent and controls SupFDR
+\cite[Proposition 4.12]{dH26}.
+\end{proposition}
+
+\begin{proof}
+\uses{thm:forward-persistent}
+LMLExplore's e-lifting \texttt{IsEProcess.isEProcess\_comp\_max\_partialSups}; projectivity at
+earlier times; Theorem~\ref{thm:forward-persistent}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:symmetric-no-go}
+\lean{DeHeide2026Dynamic.corollary_4_13}
+\leanok
+\uses{thm:rigidity}
+Symmetric coherent admissible merger families are trivial on an infinite universe, and use one
+weight $c \le 1/M$ on a universe of size $M$ \cite[Corollary 4.13]{dH26}.
+\end{corollary}
+
+\begin{proof}
+\uses{thm:rigidity}
+Symmetry makes the global weights of Theorem~\ref{thm:rigidity} equal; summability.
+\end{proof}

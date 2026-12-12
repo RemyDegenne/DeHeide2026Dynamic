@@ -1,0 +1,35 @@
+module  -- shake: keep-all --deprecated_module: ignore
+
+public import DeHeide2026Dynamic.DH2026.CanonicalHull
+public import DeHeide2026Dynamic.DH2026.ClosedBY
+public import DeHeide2026Dynamic.DH2026.Corollary4_10
+public import DeHeide2026Dynamic.DH2026.Corollary4_13
+public import DeHeide2026Dynamic.DH2026.Corollary6_1
+public import DeHeide2026Dynamic.DH2026.Corollary6_2
+public import DeHeide2026Dynamic.DH2026.Defs
+public import DeHeide2026Dynamic.DH2026.Example3_5
+public import DeHeide2026Dynamic.DH2026.Example4_11
+public import DeHeide2026Dynamic.DH2026.Example6_4
+public import DeHeide2026Dynamic.DH2026.FactB_2
+public import DeHeide2026Dynamic.DH2026.Lemma3_4
+public import DeHeide2026Dynamic.DH2026.Proposition2_9
+public import DeHeide2026Dynamic.DH2026.Proposition3_1
+public import DeHeide2026Dynamic.DH2026.Proposition3_13
+public import DeHeide2026Dynamic.DH2026.Proposition3_2
+public import DeHeide2026Dynamic.DH2026.Proposition4_12
+public import DeHeide2026Dynamic.DH2026.Proposition4_7
+public import DeHeide2026Dynamic.DH2026.Proposition5_1
+public import DeHeide2026Dynamic.DH2026.PropositionB_3
+public import DeHeide2026Dynamic.DH2026.Remark2_7
+public import DeHeide2026Dynamic.DH2026.Theorem3_10
+public import DeHeide2026Dynamic.DH2026.Theorem3_11
+public import DeHeide2026Dynamic.DH2026.Theorem3_12
+public import DeHeide2026Dynamic.DH2026.Theorem3_6
+public import DeHeide2026Dynamic.DH2026.Theorem3_7
+public import DeHeide2026Dynamic.DH2026.Theorem4_2
+public import DeHeide2026Dynamic.DH2026.Theorem4_8
+public import DeHeide2026Dynamic.DH2026.Theorem7_1
+public import DeHeide2026Dynamic.DH2026.Theorem7_2
+public import DeHeide2026Dynamic.DH2026.Theorem7_3
+public import DeHeide2026Dynamic.ForLMLExplore.EValues.Merging.ProcessMerger
+public import DeHeide2026Dynamic.ForLMLExplore.EValues.MultipleTesting.ProjectiveCollection

@@ -1,0 +1,71 @@
+\chapter{Shared control, closed eBH and closed BY}
+\label{chap:applications}
+
+This chapter follows \cite[\S\S 5--6, Appendix B.4]{dH26}.
+
+\begin{proposition}
+\label{prop:shared-control}
+\lean{DeHeide2026Dynamic.proposition_5_1, DeHeide2026Dynamic.sharedControlProcess}
+\leanok
+If, given the global past, a treatment outcome and the shared control outcome are independent
+$N(\mu, 1)$ and $N(0, 1)$ with $\mu \le 0$, the product of $\exp(\lambda Z_u - \lambda^2/2)$,
+$Z_u = (X_u - C_u)/\sqrt 2$, is a test supermartingale in the global filtration
+\cite[Proposition 5.1]{dH26}.
+\end{proposition}
+
+\begin{proof}
+The conditional moment generating function of $Z_u$ is $\exp(\lambda \mu / \sqrt 2 + \lambda^2/2)$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:stopped-cebh}
+\lean{DeHeide2026Dynamic.corollary_6_1}
+\leanok
+Closed eBH of global coordinate e-processes controls simultaneous stopped FDR
+\cite[Corollary 6.1]{dH26}.
+\end{corollary}
+
+\begin{proof}
+\uses{thm:forward-stopped}
+Arithmetic means of e-processes for the intersection null are e-processes; Theorem 3.6 with
+$I_t$ the whole family.
+\end{proof}
+
+\begin{corollary}
+\label{cor:persistent-cebh}
+\lean{DeHeide2026Dynamic.corollary_6_2}
+\leanok
+Closed eBH of adjusted coordinates is setwise persistent, controls SupFDR and contains eBH
+\cite[Corollary 6.2]{dH26}.
+\end{corollary}
+
+\begin{proof}
+\uses{thm:forward-persistent}
+E-lifting; Theorem 3.7; LMLExplore's \texttt{isMeanConsistent\_eBH}.
+\end{proof}
+
+\begin{proposition}
+\label{prop:closed-by}
+\lean{DeHeide2026Dynamic.closed_by, DeHeide2026Dynamic.closedBYCalibrator}
+\leanok
+Averages of closed-BY calibrators of nonincreasing p-processes form a time-monotone collection whose
+closure is setwise persistent and controls SupFDR \cite[\S 6.3]{dH26}.
+\end{proposition}
+
+\begin{proof}
+\uses{thm:forward-persistent}
+\cite[Appendix B.4]{dH26}: $q_{k,\alpha}$ is a nonincreasing p-to-e calibrator; Theorem 3.7.
+\end{proof}
+
+\begin{proposition}
+\label{ex:bh-stopping}
+\lean{DeHeide2026Dynamic.example_6_4}
+\leanok
+Two p-processes valid under optional stopping and independent at every fixed time, and a stopping
+time, give BH an FDR $\alpha + (1-\alpha)\alpha^2/4 > \alpha$ under the global null
+\cite[\S 6.4]{dH26}.
+\end{proposition}
+
+\begin{proof}
+\cite[\S 6.4]{dH26}: the construction with $W \in \{A, B, N\}$ and Bernoulli $B_1, B_2$.
+\end{proof}

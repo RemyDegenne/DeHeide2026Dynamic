@@ -1,0 +1,192 @@
+\chapter{Dynamic e-closure principles}
+\label{chap:principles}
+
+This chapter follows \cite[\S\S 3, 7]{dH26}. Its main theorems are in LMLExplore
+(\texttt{EValues/MultipleTesting/DynamicEClosure.lean}) for general losses; their statements here
+are the paper's.
+
+\begin{proposition}
+\label{prop:horizon-invariance}
+\lean{DeHeide2026Dynamic.proposition_3_1}
+\leanok
+\uses{def:horizon-closure}
+For a future-extension coherent collection, the closure at any finite horizon $J \supseteq I_t$ is
+the dynamic e-closure \cite[Proposition 3.1]{dH26}.
+\end{proposition}
+
+\begin{proof}
+Constraints with $S \subseteq I_t$ are among those of the horizon; conversely
+$\FDP_{S \cap I_t}(R) \le \alpha E_t^{S \cap I_t} \le \alpha E_t^S$ by coherence.
+\end{proof}
+
+\begin{proposition}
+\label{prop:coherence-necessary}
+\lean{DeHeide2026Dynamic.proposition_3_2}
+\leanok
+There are two true nulls, deterministic active sets and a collection of nonnegative test
+martingales whose dynamic e-closure at level $1/2$ has stopped FDR $1$ \cite[Proposition 3.2]{dH26}.
+\end{proposition}
+
+\begin{proof}
+\cite[proof of Proposition 3.2]{dH26}: $\Omega = \{a, b\}$, $E^{\{1\}}_t = 2 \cdot \indic_a$,
+$E^{\{2\}}_t = E^{\{1,2\}}_t = 2 \cdot \indic_b$ for $t \ge 1$, and $\tau = 1$ on $a$, $2$ on $b$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:random-intersection}
+\lean{DeHeide2026Dynamic.lemma_3_4}
+\leanok
+For a coherent collection, the evidence of the active true nulls has expectation at most $1$ at
+every almost surely finite stopping time, and so has its supremum if the collection is
+time-monotone \cite[Lemma 3.4]{dH26}.
+\end{lemma}
+
+\begin{proof}
+LMLExplore's \texttt{isEProcess\_trueNullProcess} and \texttt{lintegral\_iSup\_trueNullProcess\_le\_one};
+Fatou's lemma passes from bounded to almost surely finite stopping times.
+\end{proof}
+
+\begin{proposition}
+\label{ex:stopped-not-sup}
+\lean{DeHeide2026Dynamic.example_3_5}
+\leanok
+A candidate family process controls stopped FDR at level $1/2$ while its expected supremum FDP is
+$3/4$ \cite[Example 3.5]{dH26}.
+\end{proposition}
+
+\begin{proof}
+\cite[Example 3.5]{dH26}, with the trivial $\cF_0$ forcing a stopping time to stop at $0$
+everywhere or nowhere.
+\end{proof}
+
+\begin{theorem}
+\label{thm:forward-stopped}
+\lean{DeHeide2026Dynamic.theorem_3_6}
+\leanok
+\uses{lem:random-intersection}
+For a coherent collection, the dynamic e-closure controls simultaneous stopped FDR
+\cite[Theorem 3.6]{dH26}.
+\end{theorem}
+
+\begin{proof}
+LMLExplore's \texttt{controlsStoppedLoss\_dynamicEClosure}.
+\end{proof}
+
+\begin{theorem}
+\label{thm:forward-persistent}
+\lean{DeHeide2026Dynamic.theorem_3_7}
+\leanok
+\uses{lem:random-intersection}
+For a coherent and time-monotone collection, the dynamic e-closure controls simultaneous SupFDR and
+is setwise persistent \cite[Theorem 3.7]{dH26}.
+\end{theorem}
+
+\begin{proof}
+LMLExplore's \texttt{controlsSupLoss\_dynamicEClosure} and \texttt{monotone\_dynamicEClosure}.
+\end{proof}
+
+\begin{theorem}
+\label{thm:char-stopped}
+\lean{DeHeide2026Dynamic.theorem_3_10}
+\leanok
+\uses{thm:forward-stopped, thm:converse-stopped}
+A candidate family process controls stopped FDR exactly when it is contained in the dynamic
+e-closure of a coherent collection \cite[Theorem 3.10]{dH26}.
+\end{theorem}
+
+\begin{proof}
+LMLExplore's \texttt{controlsStoppedLoss\_iff\_exists\_subset\_dynamicEClosure}.
+\end{proof}
+
+\begin{theorem}
+\label{thm:char-sup}
+\lean{DeHeide2026Dynamic.theorem_3_11}
+\leanok
+\uses{thm:forward-persistent, thm:converse-persistent}
+A candidate family process controls SupFDR exactly when it is contained in the dynamic e-closure of
+a coherent and time-monotone collection, whose closure is setwise persistent
+\cite[Theorem 3.11]{dH26}.
+\end{theorem}
+
+\begin{proof}
+LMLExplore's \texttt{controlsSupLoss\_iff\_exists\_subset\_dynamicEClosure} and
+\texttt{monotone\_dynamicEClosure}.
+\end{proof}
+
+\begin{theorem}
+\label{thm:general-loss}
+\lean{DeHeide2026Dynamic.theorem_3_12}
+\leanok
+For a loss nondecreasing in the true nulls and vanishing without true null, the forward principles
+and their characterizations hold with that loss \cite[Theorem 3.12]{dH26}. The paper omits the
+vanishing condition, without which the theorem is false (erratum E1).
+\end{theorem}
+
+\begin{proof}
+The LMLExplore lemmas used above, for the loss $f$.
+\end{proof}
+
+\begin{proposition}
+\label{prop:persistent-equivalence}
+\lean{DeHeide2026Dynamic.proposition_3_13}
+\leanok
+For a setwise persistent candidate family process, fixed-time FDR control, stopped FDR control and
+SupFDR control are equivalent \cite[Proposition 3.13]{dH26}.
+\end{proposition}
+
+\begin{proof}
+LMLExplore's \texttt{controlsSupLoss\_of\_monotone} and \texttt{ControlsSupLoss.controlsStoppedLoss};
+deterministic stopping times.
+\end{proof}
+
+\begin{theorem}
+\label{thm:converse-stopped}
+\lean{DeHeide2026Dynamic.theorem_7_1}
+\leanok
+If $\cC$ controls stopped FDR, the normalized current losses form a coherent collection whose
+closure contains $\cC$ \cite[Theorem 7.1]{dH26}.
+\end{theorem}
+
+\begin{proof}
+LMLExplore's \texttt{ControlsStoppedLoss.isDynamicECollection\_lossECollection},
+\texttt{isFutureCoherent\_lossECollection} and \texttt{subset\_dynamicEClosure\_lossECollection}.
+\end{proof}
+
+\begin{theorem}
+\label{thm:converse-persistent}
+\lean{DeHeide2026Dynamic.theorem_7_2}
+\leanok
+If $\cC$ controls SupFDR, the normalized running losses form a coherent time-monotone collection
+whose closure contains $\cC$ \cite[Theorem 7.2]{dH26}.
+\end{theorem}
+
+\begin{proof}
+The running versions of the same LMLExplore lemmas.
+\end{proof}
+
+\begin{theorem}
+\label{thm:minimality}
+\lean{DeHeide2026Dynamic.theorem_7_3}
+\leanok
+If the closure of a coherent collection contains $\cC$, the canonical current certificates are at
+most the collection, and the canonical running ones too if it is time-monotone
+\cite[Theorem 7.3]{dH26}.
+\end{theorem}
+
+\begin{proof}
+Closure containment and coherence give $\FDP_{S \cap I_t}(R) \le \alpha E_t^S$ for every candidate;
+take the maximum, and for the running version use monotonicity.
+\end{proof}
+
+\begin{proposition}
+\label{prop:hull}
+\lean{DeHeide2026Dynamic.canonical_hull}
+\leanok
+\uses{def:hull}
+The current and running canonical hulls are extensive, monotone and idempotent on candidate family
+processes of arrived hypotheses \cite[\S 7.4]{dH26}.
+\end{proposition}
+
+\begin{proof}
+\cite[Appendix B.3]{dH26}: the hull does not change the loss profile.
+\end{proof}

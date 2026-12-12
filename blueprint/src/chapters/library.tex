@@ -1,0 +1,58 @@
+\chapter{Projective collections and process mergers}
+\label{chap:library}
+
+The library-shaped definitions, in \texttt{ForLMLExplore/}.
+
+\begin{definition}
+\label{def:projective}
+\lean{ProbabilityTheory.IsProjective}
+\leanok
+A collection is projectively consistent if its bookkeeping process is adapted and
+$E_t^S = E_t^{S \cap I_t}$ \cite[Definition 2.6]{dH26}.
+\end{definition}
+
+\begin{definition}
+\label{def:horizon-closure}
+\lean{ProbabilityTheory.horizonClosure}
+\leanok
+The closure at a finite horizon $J$ \cite[(3.2)]{dH26}.
+\end{definition}
+
+\begin{definition}
+\label{def:hull}
+\lean{ProbabilityTheory.canonicalHull, ProbabilityTheory.runningCanonicalHull}
+\leanok
+The current and running canonical hulls \cite[(7.4)--(7.5)]{dH26}.
+\end{definition}
+
+\begin{definition}
+\label{def:process-merger}
+\lean{ProbabilityTheory.IsProcessMerger}
+\leanok
+A pointwise e-process merger \cite[Definition 4.1]{dH26}.
+\end{definition}
+
+\begin{definition}
+\label{def:projective-merger-family}
+\lean{ProbabilityTheory.padOne, ProbabilityTheory.IsProjectiveMergerFamily}
+\leanok
+\uses{def:process-merger}
+Neutral padding and neutral-padding projective merger families \cite[(4.3), Definition 4.4]{dH26}.
+\end{definition}
+
+\begin{definition}
+\label{def:weighted-certificate}
+\lean{ProbabilityTheory.weightedCertificate}
+\leanok
+The weighted certificate $1 + \sum_{i \in S} w_i (x_i - 1)$ \cite[(4.6)]{dH26}.
+\end{definition}
+
+\begin{lemma}
+\label{lem:projective-coherent}
+\uses{def:projective}
+A projectively consistent collection is future-extension coherent.
+\end{lemma}
+
+\begin{proof}
+Equality is a special case of the inequality.
+\end{proof}
