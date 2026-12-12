@@ -137,16 +137,16 @@ LMLExplore's \texttt{controlsSupLoss\_iff\_exists\_subset\_dynamicEClosure} and
 \lean{DeHeide2026Dynamic.theorem_3_12}
 \leanok
 For a loss nondecreasing in the true nulls and vanishing without true null, the forward principles
-and their characterizations hold with that loss \cite[Theorem 3.12]{dH26}. The paper omits the
-vanishing condition, without which the theorem is false (erratum E1).
+and their characterizations hold with that loss \cite[Theorem 3.12]{dH26}. If moreover the loss is
+local, $f_S(R) = f_{S \cap R}(R)$ \cite[(3.12)]{dH26}, the dynamic e-closure of a coherent and
+time-monotone collection is setwise persistent. The paper omits the vanishing condition, without
+which the theorem is false (erratum E1). It assumes locality throughout, but only persistence needs
+it (Lemma~\ref{lem:persistence-needs-locality}).
 \end{theorem}
 
 \begin{proof}
-\uses{lem:general-loss-local}
-Blocked: the Lean statement omits the locality $f_S(R) = f_{S \cap R}(R)$ of \cite[(3.15)]{dH26},
-without which the closure need not be setwise persistent, see
-Lemma~\ref{lem:persistence-needs-locality} and \texttt{notes/statement-corrections.md}. With
-locality, it is Lemma~\ref{lem:general-loss-local}.
+\leanok
+The LMLExplore lemmas used above, for the loss $f$.
 \end{proof}
 
 \begin{lemma}
@@ -162,20 +162,6 @@ not setwise persistent.
 \leanok
 $f_S(R) = \indic\{S \ne \emptyset\}$, the zero collection, and a hypothesis that arrives at time
 $1$: the empty rejection set is in the closure at time $0$ and not at time $1$.
-\end{proof}
-
-\begin{lemma}
-\label{lem:general-loss-local}
-\lean{DeHeide2026Dynamic.dynamic_closure_of_local}
-\leanok
-For a loss nondecreasing in the true nulls, vanishing without true null and local, the forward
-principles, setwise persistence and the characterizations hold with that loss
-\cite[Theorem 3.12]{dH26}.
-\end{lemma}
-
-\begin{proof}
-\leanok
-The LMLExplore lemmas used above, for the loss $f$.
 \end{proof}
 
 \begin{proposition}

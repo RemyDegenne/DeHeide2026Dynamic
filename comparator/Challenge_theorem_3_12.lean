@@ -11,7 +11,7 @@ public import Mathlib.Probability.HasCondDistrib
 public import LMLExplore.EValues.EProcess.Basic
 public import LMLExplore.EValues.Merging
 public import LMLExplore.Order.Filter.CompleteClass
-public import LMLExplore.EValues.MultipleTesting.DynamicEClosure
+public import LMLExplore.EValues.MultipleTesting.OnlineEBH
 
 /-! # Standalone extraction for `DeHeide2026Dynamic.theorem_3_12`
 Definitions are copied verbatim; theorem proofs are replaced by `sorry`.
@@ -37,7 +37,9 @@ namespace DeHeide2026Dynamic
 variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [DecidableEq ι] {ℱ : Filtration ℕ mΩ} {H : ι → Set (Measure Ω)} {I : ℕ → Finset ι} {E : Finset ι → ℕ → Ω → ℝ≥0∞} {C : ℕ → Ω → Set (Finset ι)} {α : ℝ≥0∞}
 
 /-- **Dynamic closure for bounded monotone local losses** [dH26, Theorem 3.12], forward and
-characterization parts, for losses that vanish when there is no true null. -/
+characterization parts, for losses that vanish when there is no true null. The bound `f ≤ 1` of the
+paper is not needed, and its locality condition, `f S R = f (S ∩ R) R`, is needed only for the
+setwise persistence of the closure, where it is a hypothesis. -/
 theorem theorem_3_12 {f : Finset ι → Finset ι → ℝ≥0∞} (hf₀ : ∀ R, f ∅ R = 0)
     (hfm : ∀ S T R, S ⊆ T → f S R ≤ f T R) (hI : Monotone I) :
     (∀ E : Finset ι → ℕ → Ω → ℝ≥0∞, IsDynamicECollection E H ℱ → IsFutureCoherent E I →
@@ -45,7 +47,7 @@ theorem theorem_3_12 {f : Finset ι → Finset ι → ℝ≥0∞} (hf₀ : ∀ R
     (∀ E : Finset ι → ℕ → Ω → ℝ≥0∞, IsDynamicECollection E H ℱ → IsFutureCoherent E I →
       (∀ S : Finset ι, S.Nonempty → Monotone (E S)) →
         ControlsSupLoss f α (dynamicEClosure f α E I) H I ∧
-          Monotone (dynamicEClosure f α E I)) ∧
+          ((∀ S R, f S R = f (S ∩ R) R) → Monotone (dynamicEClosure f α E I))) ∧
     (α ≠ 0 → α ≠ ∞ → ∀ C : ℕ → Ω → Set (Finset ι), Adapted ℱ C →
       (∀ t ω, ∀ R ∈ C t ω, R ⊆ I t) →
       (ControlsStoppedLoss f α C H I ℱ ↔ ∃ E : Finset ι → ℕ → Ω → ℝ≥0∞,

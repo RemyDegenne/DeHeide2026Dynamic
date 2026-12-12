@@ -78,7 +78,7 @@ calibrator `q_{k,α}` of Appendix B.4.
 | `thm:forward-persistent` | Theorem 3.7 | `theorem_3_7` | `controlsSupLoss_dynamicEClosure`, `monotone_dynamicEClosure` |
 | `thm:char-stopped` | Theorem 3.10 | `theorem_3_10` | `controlsStoppedLoss_iff_exists_subset_dynamicEClosure` |
 | `thm:char-sup` | Theorem 3.11 | `theorem_3_11` | `controlsSupLoss_iff_exists_subset_dynamicEClosure` |
-| `thm:general-loss` | Theorem 3.12 (= B.1), forward and characterization parts | `theorem_3_12` | blocked (`notes/statement-corrections.md`); with locality, `dynamic_closure_of_local` |
+| `thm:general-loss` | Theorem 3.12 (= B.1), forward and characterization parts | `theorem_3_12` | the LMLExplore lemmas of Theorems 3.6–3.11, for the loss `f`; locality only for persistence (`notes/statement-corrections.md`) |
 | `prop:persistent-equivalence` | Proposition 3.13 | `proposition_3_13` | `controlsSupLoss_of_monotone`, `ControlsSupLoss.controlsStoppedLoss` |
 | `thm:converse-stopped` | Theorem 7.1 | `theorem_7_1` | `ControlsStoppedLoss.isDynamicECollection_lossECollection` and companions |
 | `thm:converse-persistent` | Theorem 7.2 | `theorem_7_2` | the running versions |
