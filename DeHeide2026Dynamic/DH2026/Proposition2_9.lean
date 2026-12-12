@@ -6,6 +6,7 @@ Authors: Remy Degenne
 module
 
 public import DeHeide2026Dynamic.DH2026.Defs
+public import DeHeide2026Dynamic.ForLMLExplore.EValues.EProcess.Monotone
 
 /-!
 # Proposition 2.9: nondecreasing e-processes
@@ -38,6 +39,15 @@ theorem proposition_2_9 {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtratio
         ∫⁻ ω, stoppedValue V τ ω ∂P ≤ 1) ↔ ∀ P ∈ H, ∀ t, ∫⁻ ω, V t ω ∂P ≤ 1) ∧
       ((∀ P ∈ H, ∀ t, ∫⁻ ω, V t ω ∂P ≤ 1) ↔ ∀ P ∈ H, ∫⁻ ω, ⨆ t, V t ω ∂P ≤ 1) ∧
       (IsEProcess V ℱ H ↔ ∀ P ∈ H, ∀ t, ∫⁻ ω, V t ω ∂P ≤ 1) := by
-  sorry
+  have hmono' (t : ℕ) : V t ≤ᶠ[quasiSure H] V (t + 1) := .of_forall (hmono t.le_succ)
+  have hfix : IsEProcess V ℱ H ↔ ∀ P ∈ H, ∀ t, ∫⁻ ω, V t ω ∂P ≤ 1 :=
+    (isEProcess_iff_forall_isEVar hV hmono').trans
+      ⟨fun h P hP t ↦ (h t).lintegral_le_one hP, fun h t ↦ ⟨hV.measurable, fun P hP ↦ h P hP t⟩⟩
+  refine ⟨⟨fun h P hP t ↦ ?_, fun h P hP τ hτ hτ_top ↦ ?_⟩, ?_, hfix⟩
+  · simpa only [stoppedValue_const] using
+      h P hP _ (isStoppingTime_const ℱ t) (.of_forall fun _ ↦ WithTop.coe_ne_top)
+  · exact (hfix.2 h).lintegral_le_one_of_ae hτ hτ_top hP
+  · rw [← hfix, isEProcess_iff_isEVar_iSup hV hmono']
+    exact ⟨fun h P hP ↦ h.lintegral_le_one hP, fun h ↦ ⟨.iSup fun _ ↦ hV.measurable, h⟩⟩
 
 end DeHeide2026Dynamic

@@ -6,6 +6,7 @@ Authors: Remy Degenne
 module
 
 public import DeHeide2026Dynamic.DH2026.Defs
+public import DeHeide2026Dynamic.ForLMLExplore.EValues.EProcess.Monotone
 
 /-!
 # After Definition 2.7: a normalized nondecreasing e-process is trivial
@@ -32,6 +33,7 @@ theorem remark_2_7 {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℕ
     {V : ℕ → Ω → ℝ≥0∞} (hmono : Monotone V) (hV0 : ∀ ω, V 0 ω = 1) {H : Set (Measure Ω)}
     (hV : IsEProcess V ℱ H) {P : Measure Ω} (hP : P ∈ H) [IsProbabilityMeasure P] (t : ℕ) :
     V t =ᵐ[P] fun _ ↦ 1 := by
-  sorry
+  have h0 : V 0 = fun _ ↦ 1 := funext hV0
+  exact h0 ▸ (hV.ae_eq_of_ae_le hP (by simp [hV0]) (.of_forall (hmono t.zero_le))).symm
 
 end DeHeide2026Dynamic

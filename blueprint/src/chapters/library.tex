@@ -153,6 +153,49 @@ The weighted certificate $1 + \sum_{i \in S} w_i (x_i - 1)$ \cite[(4.11)]{dH26}.
 \end{definition}
 
 \begin{lemma}
+\label{lem:monotone-evariable}
+\lean{ProbabilityTheory.isEVar_iSup_iff}
+\leanok
+The supremum of a nondecreasing sequence of nonnegative measurable functions is an e-variable
+exactly when every term is an e-variable.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Monotone convergence, under each member of the null.
+\end{proof}
+
+\begin{lemma}
+\label{lem:monotone-eprocess}
+\lean{ProbabilityTheory.isEProcess_iff_isEVar_iSup, ProbabilityTheory.isEProcess_iff_forall_isEVar, ProbabilityTheory.IsEProcess.isEVar_iSup, ProbabilityTheory.IsEProcess.of_adapted}
+\leanok
+An adapted nondecreasing process is an e-process exactly when its supremum over time is an
+e-variable, and exactly when its value at every fixed time is an e-variable
+\cite[Proposition 2.9]{dH26}. In particular, it is an e-process for every filtration to which it is
+adapted, as soon as it is one for one filtration.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:monotone-evariable}
+The value at a stopping time is at most the supremum over time, and fixed times are stopping times.
+The rest is Lemma~\ref{lem:monotone-evariable}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:eprocess-no-increase}
+\lean{ProbabilityTheory.IsEProcess.ae_eq_of_ae_le}
+\leanok
+Let $E$ be an e-process for a null containing $P$. If $\E_P[E_m] \ge 1$ and $E_m \le E_n$
+$P$-almost surely, then $E_m = E_n$ $P$-almost surely.
+\end{lemma}
+
+\begin{proof}
+\leanok
+$\E_P[E_n] \le 1 \le \E_P[E_m]$, and $\E_P[E_m]$ is finite.
+\end{proof}
+
+\begin{lemma}
 \label{lem:eprocess-merging}
 \lean{ProbabilityTheory.IsEMerging.isEProcess_comp, ProbabilityTheory.isEMerging_iff_forall_isEProcess}
 \leanok

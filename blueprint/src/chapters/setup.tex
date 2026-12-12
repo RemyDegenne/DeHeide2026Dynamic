@@ -18,20 +18,25 @@ $P \in H$, are equivalent \cite[Proposition 2.9]{dH26}.
 \end{proposition}
 
 \begin{proof}
-Deterministic times are stopping times; monotone convergence; $V_\tau \le \sup_t V_t$.
+\leanok
+\uses{lem:monotone-eprocess}
+Deterministic times are stopping times. The other equivalences are Lemma~\ref{lem:monotone-eprocess}:
+monotone convergence, and $V_\tau \le \sup_t V_t$. An e-process for the bounded stopping times is
+valid at the almost surely finite ones by Fatou's lemma.
 \end{proof}
 
 \begin{proposition}
 \label{rem:normalized-monotone}
 \lean{DeHeide2026Dynamic.remark_2_7}
 \leanok
-\uses{prop:monotone-eprocess}
 A nondecreasing e-process with $V_0 = 1$ is almost surely $1$ at every time
 \cite[after Definition 2.7]{dH26}.
 \end{proposition}
 
 \begin{proof}
-$V_t \ge 1$ and $\E_P[V_t] \le 1$.
+\leanok
+\uses{lem:eprocess-no-increase}
+$V_t \ge V_0$ and $\E_P[V_0] = 1$: Lemma~\ref{lem:eprocess-no-increase} applies.
 \end{proof}
 
 \begin{proposition}
@@ -43,7 +48,9 @@ An integrable supermartingale that is almost surely nondecreasing is almost sure
 \end{proposition}
 
 \begin{proof}
-The increment is nonnegative with nonpositive conditional expectation.
+\leanok
+The increment is almost surely nonnegative, and the supermartingale property gives it a nonpositive
+expectation: it is almost surely zero.
 \end{proof}
 
 \begin{proposition}
@@ -56,6 +63,11 @@ e-process $E$ with $E_0 = 1$ \cite[Proposition B.3]{dH26}.
 \end{proposition}
 
 \begin{proof}
-\uses{prop:monotone-eprocess}
-$A(1) = V_0 = 0$ and $A$ nondecreasing force $E_1 > 1$ everywhere, so $\E[E_1] > 1$.
+\leanok
+\uses{lem:monotone-eprocess, lem:eprocess-no-increase}
+$V$ is a nondecreasing process with expectations at most $1$, so Lemma~\ref{lem:monotone-eprocess}
+makes it an e-process. If $V_t = A(1 \vee \sup_{u \le t} E_u)$ with $E_0 = 1$, then $A(1) = V_0 = 0$.
+Where $E_1 \le 1$, this gives $V_1 = A(1) = 0 \ne 1/2$, so $E_1 > 1 = E_0$ everywhere, which
+contradicts Lemma~\ref{lem:eprocess-no-increase}. No property of $A$ is used, not even that it is
+nondecreasing.
 \end{proof}

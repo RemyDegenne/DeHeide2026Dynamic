@@ -30,6 +30,9 @@ namespace DeHeide2026Dynamic
 theorem fact_B_2 {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℕ mΩ} {M : ℕ → Ω → ℝ}
     {P : Measure Ω} [IsFiniteMeasure P] (hM : Supermartingale M ℱ P)
     (hinc : ∀ t, M t ≤ᵐ[P] M (t + 1)) (t : ℕ) : M (t + 1) =ᵐ[P] M t := by
-  sorry
+  have h := hM.setIntegral_le t.le_succ MeasurableSet.univ
+  simp only [setIntegral_univ] at h
+  exact ((integral_eq_iff_of_ae_le (hM.integrable t) (hM.integrable (t + 1)) (hinc t)).1
+    ((integral_mono_ae (hM.integrable t) (hM.integrable (t + 1)) (hinc t)).antisymm h)).symm
 
 end DeHeide2026Dynamic

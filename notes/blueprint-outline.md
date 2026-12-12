@@ -61,10 +61,10 @@ calibrator `q_{k,α}` of Appendix B.4.
 
 | Label | Result | Lean | Route |
 |---|---|---|---|
-| `prop:monotone-eprocess` | Proposition 2.9: a nondecreasing adapted process is an e-process (at a.s. finite stopping times) iff `E[V_t] ≤ 1` for every `t` iff `E[sup V] ≤ 1` | `proposition_2_9` | monotone convergence; `V_τ ≤ sup V` |
-| `rem:normalized-monotone` | after Definition 2.7: a nondecreasing e-process with `V_0 = 1` is a.s. `1` | `remark_2_7` | `V_t ≥ 1` and `E V_t ≤ 1` |
+| `prop:monotone-eprocess` | Proposition 2.9: a nondecreasing adapted process is an e-process (at a.s. finite stopping times) iff `E[V_t] ≤ 1` for every `t` iff `E[sup V] ≤ 1` | `proposition_2_9` | library form (`isEProcess_iff_isEVar_iSup`, `isEProcess_iff_forall_isEVar`): monotone convergence; `V_τ ≤ sup V` |
+| `rem:normalized-monotone` | after Definition 2.7: a nondecreasing e-process with `V_0 = 1` is a.s. `1` | `remark_2_7` | `V_t ≥ 1` and `E V_t ≤ 1` (`IsEProcess.ae_eq_of_ae_le`) |
 | `fact:monotone-supermartingale` | Fact B.2: a nondecreasing integrable supermartingale is constant | `fact_B_2` | nonnegative increment with nonpositive conditional mean |
-| `prop:nonadjuster` | Proposition B.3: `V_0 = 0`, `V_t = 1/2` is a nondecreasing e-process that is no adjusted running maximum of a normalized e-process | `proposition_B_3` | `A 1 = 0` forces `E_1 > 1` |
+| `prop:nonadjuster` | Proposition B.3: `V_0 = 0`, `V_t = 1/2` is a nondecreasing e-process that is no adjusted running maximum of a normalized e-process | `proposition_B_3` | `A 1 = 0` forces `E_1 > 1`, which `IsEProcess.ae_eq_of_ae_le` excludes |
 
 ### Chapter `principles.tex` (area B: Sections 3 and 7)
 
@@ -126,8 +126,10 @@ calibrator `q_{k,α}` of Appendix B.4.
 - `ForLMLExplore/EValues/Merging/ProjectiveFamily.lean`: the library forms of Theorem 4.8,
   Corollary 4.13, Proposition 4.7 and Corollary 4.10, for e-merging functions and in any universe,
   and the weighted self-consistent sets of online e-BH in the closure of the weighted certificates.
-- `ForLMLExplore/EValues/EProcess/Monotone.lean`: Proposition 2.9 in library form (validity of a
-  nondecreasing process at almost surely finite stopping times).
+- `ForLMLExplore/EValues/EProcess/Monotone.lean`: Proposition 2.9 in library form, for processes
+  that are nondecreasing quasi-surely: an e-process exactly when the values at fixed times, or the
+  supremum over time, are e-variables, hence in every filtration to which the process is adapted;
+  an e-process does not increase from a time where its expectation is `1`.
 
 ## Dependencies between areas
 
