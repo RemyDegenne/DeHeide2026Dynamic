@@ -6,6 +6,7 @@ Authors: Remy Degenne
 module
 
 public import DeHeide2026Dynamic.DH2026.Defs
+public import DeHeide2026Dynamic.ForLMLExplore.EValues.Merging.ProjectiveFamily
 
 /-!
 # Proposition 4.7: projective mergers generate dynamic collections
@@ -37,6 +38,7 @@ theorem proposition_4_7 {F : (S : Finset ι) → (S → ℝ≥0∞) → ℝ≥0�
     (hdormant : ∀ i t, i ∉ I t → ∀ ω, M i t ω = 1) :
     IsDynamicECollection (fun S t ω ↦ F S fun i : S ↦ M i t ω) H ℱ ∧
       IsProjective (fun S t ω ↦ F S fun i : S ↦ M i t ω) I ℱ := by
-  sorry
+  exact ⟨isDynamicECollection_of_isEMerging (fun S hS ↦ (hF.isProcessMerger S hS).isEMerging) hM,
+    isProjective_of_padOne_eq hF.padOne_eq hdormant⟩
 
 end DeHeide2026Dynamic

@@ -37,15 +37,164 @@ A pointwise e-process merger \cite[Definition 4.1]{dH26}.
 \lean{ProbabilityTheory.padOne, ProbabilityTheory.IsProjectiveMergerFamily}
 \leanok
 \uses{def:process-merger}
-Neutral padding and neutral-padding projective merger families \cite[(4.3), Definition 4.4]{dH26}.
+Neutral padding and neutral-padding projective merger families \cite[(4.4), Definition 4.4]{dH26}.
 \end{definition}
 
 \begin{definition}
 \label{def:weighted-certificate}
 \lean{ProbabilityTheory.weightedCertificate}
 \leanok
-The weighted certificate $1 + \sum_{i \in S} w_i (x_i - 1)$ \cite[(4.6)]{dH26}.
+The weighted certificate $1 + \sum_{i \in S} w_i (x_i - 1)$ \cite[(4.11)]{dH26}.
 \end{definition}
+
+\begin{lemma}
+\label{lem:eprocess-merging}
+\lean{ProbabilityTheory.IsEMerging.isEProcess_comp, ProbabilityTheory.isEMerging_iff_forall_isEProcess}
+\leanok
+A function is e-merging exactly when it turns e-processes for one null of probability measures, in
+one filtration, into an e-process, on every filtered space \cite[Theorem 4.2]{dH26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The values of e-processes at a bounded stopping time are e-variables. Conversely, e-variables are
+e-processes that are constant in time, for the constant filtration.
+\end{proof}
+
+\begin{lemma}
+\label{lem:process-merger-emerging}
+\lean{ProbabilityTheory.isProcessMerger_iff_isEMerging, ProbabilityTheory.isAdmissible_isProcessMerger_iff_isAdmissibleEMerging}
+\leanok
+\uses{def:process-merger}
+The pointwise e-process mergers are the e-merging functions, and the admissible ones are the same
+\cite[Theorem 4.2]{dH26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:eprocess-merging}
+Lemma~\ref{lem:eprocess-merging}; both classes are compared at the points with finite coordinates.
+\end{proof}
+
+\begin{lemma}
+\label{lem:weighted-padding}
+\lean{ProbabilityTheory.weightedCertificate_eq_of_subset, ProbabilityTheory.weightedCertificate_padOne}
+\leanok
+\uses{def:weighted-certificate, def:projective-merger-family}
+Let $B \subseteq S$ and $\sum_{i \in S} w_i \le 1$. If $x_i = 1$ for $i \in S \setminus B$, the
+weighted certificates of $x$ on $S$ and on $B$ are equal.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The coordinates of $S \setminus B$ add $\sum_{i \in S \setminus B} w_i$ to the weighted sum and
+remove it from the constant.
+\end{proof}
+
+\begin{lemma}
+\label{lem:admissible-weighted}
+\lean{ProbabilityTheory.isAdmissibleEMerging_iff_exists_weightedCertificate, ProbabilityTheory.isAdmissibleEMerging_weightedCertificate, ProbabilityTheory.isAdmissibleEMerging_weightedCertificate_coe}
+\leanok
+\uses{def:weighted-certificate}
+A measurable function is an admissible e-merging function exactly when it is, at the finite points,
+the weighted certificate of weights with sum at most $1$ (Wang's theorem).
+\end{lemma}
+
+\begin{proof}
+\leanok
+LMLExplore's \texttt{isAdmissibleEMerging\_iff}; the weight of the constant is
+$1 - \sum_i w_i$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:rigidity-emerging}
+\lean{ProbabilityTheory.existsUnique_weight_of_le_padOne, ProbabilityTheory.padOne_eq_of_eq_weightedCertificate, ProbabilityTheory.apply_two_sub_one_eq_weight, ProbabilityTheory.one_sub_apply_zero_eq_weight}
+\leanok
+\uses{def:weighted-certificate, def:projective-merger-family}
+Let $F_S$ be an admissible e-merging function for every finite nonempty $S$, with
+$F_{\{i\}}(x) \le F_S(x, \mathbf 1_{S \setminus \{i\}})$ for every $i \in S$ and finite $x$. There
+is a unique family $w$ with $\sum_i w_i \le 1$ such that every $F_S$ is the weighted certificate of
+$(w_i)_{i \in S}$ at the finite points. Moreover $w_i = F_{\{i\}}(2) - 1 = 1 - F_{\{i\}}(0)$, and
+padding by $1$ does not change $F$ at the finite points \cite[Theorem 4.8]{dH26}. The paper assumes
+the inequality for all nonempty $B \subseteq S$; singletons $B$ suffice.
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{lem:admissible-weighted, lem:weighted-padding}
+Lemma~\ref{lem:admissible-weighted} gives weights $w_{i,S}$. By Lemma~\ref{lem:weighted-padding},
+the inequality at $i \in S$ reads
+$1 - w_{i,\{i\}} + w_{i,\{i\}} x \le 1 - w_{i,S} + w_{i,S} x$ for every $x \ge 0$: at $x = 0$ it
+gives $w_{i,S} \le w_{i,\{i\}}$, and at $x = 2$ the reverse inequality. So the weight of $i$ does
+not depend on $S$, and the partial sums of the weights are at most $1$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:rigidity-symmetric}
+\lean{ProbabilityTheory.exists_const_weight_of_symmetric, ProbabilityTheory.eq_one_of_symmetric_of_infinite}
+\leanok
+\uses{def:weighted-certificate, def:projective-merger-family}
+Under the assumptions of Theorem~\ref{thm:rigidity-emerging}, if every $F_S$ is symmetric, all the
+weights are one constant $c$ with $\sum_i c \le 1$; with infinitely many hypotheses, $c = 0$ and
+$F_S = 1$ at the finite points \cite[Corollary 4.13]{dH26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{thm:rigidity-emerging}
+$F_{\{i, j\}}(2, 1) = F_{\{i, j\}}(1, 2)$ gives $1 + w_i = 1 + w_j$. A nonzero constant is not
+summable over an infinite set.
+\end{proof}
+
+\begin{lemma}
+\label{lem:merged-collection}
+\lean{ProbabilityTheory.isDynamicECollection_of_isEMerging, ProbabilityTheory.isProjective_of_padOne_eq}
+\leanok
+\uses{def:projective, def:projective-merger-family}
+Let $M_i$ be e-processes for the hypotheses $H_i$ in one filtration. If every $F_S$, $S$ nonempty,
+is e-merging, the processes $F_S((M_{i,t})_{i \in S})$ form a dynamic intersection e-process
+collection. If padding by $1$ does not change $F$ and the $M_i$ are $1$ before the arrival of $H_i$,
+this collection is projectively consistent \cite[Proposition 4.7]{dH26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:eprocess-merging}
+Lemma~\ref{lem:eprocess-merging} for the intersection null of $S$. At time $t$ the coordinates of
+$S \setminus I_t$ are $1$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:weighted-collection}
+\lean{ProbabilityTheory.isDynamicECollection_weightedCertificate, ProbabilityTheory.isProjective_weightedCertificate, ProbabilityTheory.isProjectiveMergerFamily_weightedCertificate}
+\leanok
+\uses{def:projective, def:weighted-certificate, def:projective-merger-family}
+For weights with $\sum_i w_i \le 1$, the weighted certificates form a neutral-padding projective
+merger family, and those of e-processes form a dynamic intersection e-process collection, which is
+projectively consistent when the e-processes are $1$ before arrival \cite[Corollary 4.10]{dH26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:process-merger-emerging, lem:weighted-padding, lem:admissible-weighted, lem:merged-collection}
+Lemmas~\ref{lem:admissible-weighted}, \ref{lem:weighted-padding} and~\ref{lem:merged-collection}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:weighted-self-consistent}
+\lean{ProbabilityTheory.IsWeightedSelfConsistent.mem_dynamicEClosure_weightedCertificate}
+\leanok
+\uses{def:weighted-certificate}
+A set $R \subseteq I_t$ with $1 \le \alpha w_i |R| M_{i,t}$ for every $i \in R$, such as the
+rejection set of online e-BH, belongs to the dynamic e-closure of the weighted certificates of
+$(M_{i,t})_i$ for the false discovery proportion.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The false discovery proportion of $R$ is at most $\alpha \sum_{i \in S} w_i M_{i,t}$ on $S$, and the
+weighted certificate is at least this weighted sum.
+\end{proof}
 
 \begin{lemma}
 \label{lem:projective-coherent}

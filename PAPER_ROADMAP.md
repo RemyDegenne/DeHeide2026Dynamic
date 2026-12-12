@@ -17,8 +17,8 @@ Paper: RemyDegenne/DeHeide2026Dynamic · LMLExplore b3bb02f8c364 · LMLRoadmaps 
 | R9 | The Benjamini–Yekutieli p-to-e calibrator and the Benjamini–Yekutieli procedure as e-BH of the calibrated p-variables | target | EValues 8.2 | todo | `ForLMLExplore/EValues/MultipleTesting/BenjaminiYekutieli.lean` |
 | R10 | Projectively consistent collections: implied coherence, horizon closures and horizon invariance, adjusted running maxima | staged | S1 | todo | `ForLMLExplore/EValues/MultipleTesting/ProjectiveCollection.lean` |
 | R11 | Minimality of the canonical collections, and the canonical hulls as closure operators | staged | S2 | todo | `ForLMLExplore/EValues/MultipleTesting/ProjectiveCollection.lean`, `ForLMLExplore/EValues/MultipleTesting/CanonicalHull.lean` |
-| R12 | Merging e-processes: the pointwise mergers of e-processes are the e-merging functions | staged | S3 | todo | `ForLMLExplore/EValues/Merging/ProcessMerger.lean` |
-| R13 | Families of e-merging functions that are consistent under neutral padding: weighted certificates, rigidity, the symmetric case, and the collections they generate | staged | S4 | todo | `ForLMLExplore/EValues/Merging/ProcessMerger.lean`, `ForLMLExplore/EValues/Merging/ProjectiveFamily.lean` |
+| R12 | Merging e-processes: the pointwise mergers of e-processes are the e-merging functions | staged | S3 | proved | `ForLMLExplore/EValues/Merging/ProcessMerger.lean` |
+| R13 | Families of e-merging functions that are consistent under neutral padding: weighted certificates, rigidity, the symmetric case, and the collections they generate | staged | S4 | proved | `ForLMLExplore/EValues/Merging/ProcessMerger.lean`, `ForLMLExplore/EValues/Merging/ProjectiveFamily.lean` |
 | R14 | Closed BY: the e-collection of size-dependent Benjamini–Yekutieli calibrators, at a fixed time and for p-processes | staged | S5 | todo | `ForLMLExplore/EValues/MultipleTesting/ClosedBY.lean` |
 | R15 | The shared-control process of one treatment arm, a test supermartingale in the global filtration | paper | | todo | `DH2026/Defs.lean`, `DH2026/Proposition5_1.lean` |
 
@@ -80,10 +80,14 @@ Paper: RemyDegenne/DeHeide2026Dynamic · LMLExplore b3bb02f8c364 · LMLRoadmaps 
   e-merging function maps e-processes to an e-process on every filtered space, in any universe, and
   a function that does so on the spaces of the universe of `ι` is e-merging. For the converse, use
   the constant filtration and processes constant in time. `IsProcessMerger`, with index and spaces
-  in `Type`, is the paper's form.
+  in `Type`, is the paper's form. The library form is `IsEMerging.isEProcess_comp` and
+  `isEMerging_iff_forall_isEProcess`; `isEProcess_const`, which they use, belongs to
+  `EValues/EProcess/Basic.lean`.
 - R13: prove the rigidity for families of admissible e-merging functions (`IsAdmissibleEMerging`),
   with no process, and derive the paper's statement through R12. The weighted certificate
   `weightedCertificate w x S` is `1 - ∑ i ∈ S, w i` plus LMLExplore's `weightedECollection`.
+  `existsUnique_weight_of_le_padOne` is the rigidity; it only needs that padding one coordinate
+  never decreases the value, the case of a singleton `B`.
 - R14: needs R9. For each fixed `S`, `isEProcess_meanECollection` applies to the p-processes
   calibrated by the calibrator of size `#S`.
 - R15: the definition is in the comparator challenges and stays as it is. The proof is R7 for the
@@ -155,7 +159,8 @@ or not, and functions `F S : (S → ℝ≥0∞) → ℝ≥0∞`, one for every f
   `∑' i, w i ≤ 1`. Prove that it is an admissible e-merging function for every `S`, and that padding
   does not change it.
 - Rigidity [dH26, Theorem 4.8]: if every `F S`, `S` nonempty, is an admissible e-merging function,
-  and padding never decreases the value at finite arguments, then `F` is, at finite arguments, the
+  and padding one coordinate never decreases the value, `F {i} x ≤ F S (padOne x)` for `i ∈ S` and
+  finite `x` (the case of a singleton `B`), then `F` is, at finite arguments, the
   weighted certificate of one family `w` with `∑' i, w i ≤ 1`, unique and read from the singletons;
   in particular padding changes nothing. When every `F S` is moreover symmetric, `F` is the constant
   `1` for infinitely many hypotheses, and has one weight `c ≤ 1 / K` for `K` hypotheses

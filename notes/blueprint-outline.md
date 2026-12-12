@@ -48,9 +48,9 @@ New definitions (library-shaped, `ForLMLExplore/`, namespace `ProbabilityTheory`
   and for every filtered space (`Ω : Type`), every null of probability measures and every family of
   e-processes, `t ↦ F (M · t)` is an e-process. Admissibility: `Filter.IsAdmissible` for the
   principal filter of the finite points, as LMLExplore's `IsAdmissibleEMerging`.
-- `padOne x` (neutral padding (4.3)) for `x : B → ℝ≥0∞`, `B ⊆ S`; `IsProjectiveMergerFamily F`
+- `padOne x` (neutral padding (4.4)) for `x : B → ℝ≥0∞`, `B ⊆ S`; `IsProjectiveMergerFamily F`
   (Definition 4.4) for `F : (S : Finset ι) → (S → ℝ≥0∞) → ℝ≥0∞`; `weightedCertificate w x S =
-  (1 - ∑ i ∈ S, w i) + ∑ i ∈ S, w i * x i` ((4.6)).
+  (1 - ∑ i ∈ S, w i) + ∑ i ∈ S, w i * x i` ((4.11)).
 
 Paper-specific definitions (`DH2026/Defs.lean`): the shared-control process of §5, the closed-BY
 calibrator `q_{k,α}` of Appendix B.4.
@@ -89,9 +89,9 @@ calibrator `q_{k,α}` of Appendix B.4.
 
 | Label | Result | Lean | Route |
 |---|---|---|---|
-| `thm:process-merger` | Theorem 4.2: process mergers are e-merging functions, same admissible ones, which are the weighted means | `theorem_4_2` | stopped values are e-values; embed e-variables as processes constant from time 1 on `Ω = κ → ℝ≥0∞`; LMLExplore `IsEMerging.exists_le_add_sum_mul` (Wang's theorem) |
+| `thm:process-merger` | Theorem 4.2: process mergers are e-merging functions, same admissible ones, which are the weighted means | `theorem_4_2` | stopped values are e-values; e-variables are e-processes constant in time, for the constant filtration; LMLExplore `isAdmissibleEMerging_iff` (Wang's theorem) |
 | `prop:projective-merger` | Proposition 4.7 | `proposition_4_7` | Definition 4.1 for the intersection null |
-| `thm:rigidity` | Theorem 4.8 | `theorem_4_8` | coefficient comparison under padding |
+| `thm:rigidity` | Theorem 4.8 | `theorem_4_8` | coefficient comparison under padding, for singletons `B` (`existsUnique_weight_of_le_padOne`) |
 | `cor:weighted-projective` | Corollary 4.10 | `corollary_4_10` | weighted means are process mergers; Proposition 4.7 |
 | `ex:three-hypotheses` | Example 4.11 | `example_4_11` | arithmetic |
 | `prop:projective-adjustment` | Proposition 4.12 | `proposition_4_12` | LMLExplore e-lifting `IsEProcess.isEProcess_comp_max_partialSups`; Theorem 3.7 |
@@ -117,6 +117,9 @@ calibrator `q_{k,α}` of Appendix B.4.
 - `ForLMLExplore/EValues/Merging/ProcessMerger.lean`: `IsProcessMerger`, its admissibility,
   `padOne`, `IsProjectiveMergerFamily`, `weightedCertificate`; the equivalence with
   `IsEMerging` (the library form of Theorem 4.2).
+- `ForLMLExplore/EValues/Merging/ProjectiveFamily.lean`: the library forms of Theorem 4.8,
+  Corollary 4.13, Proposition 4.7 and Corollary 4.10, for e-merging functions and in any universe,
+  and the weighted self-consistent sets of online e-BH in the closure of the weighted certificates.
 - `ForLMLExplore/EValues/EProcess/Monotone.lean`: Proposition 2.9 in library form (validity of a
   nondecreasing process at almost surely finite stopping times).
 

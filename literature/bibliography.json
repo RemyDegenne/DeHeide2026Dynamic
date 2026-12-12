@@ -10,5 +10,21 @@
     },
     "identifiers": {"arxiv": "2608.09927"},
     "version": "v1"
+  },
+  "Wan25": {
+    "uri": "https://arxiv.org/abs/2409.19888",
+    "citation": {
+      "id": "Wan25",
+      "type": "article-journal",
+      "title": "The only admissible way of merging arbitrary e-values",
+      "author": [{"family": "Wang", "given": "Ruodu"}],
+      "container-title": "Biometrika",
+      "volume": "112",
+      "issue": "2",
+      "page": "asaf020",
+      "issued": {"date-parts": [[2025]]}
+    },
+    "identifiers": {"arxiv": "2409.19888"},
+    "version": "v2"
   }
 }

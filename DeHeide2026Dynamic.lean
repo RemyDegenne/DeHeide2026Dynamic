@@ -32,4 +32,5 @@ public import DeHeide2026Dynamic.DH2026.Theorem7_1
 public import DeHeide2026Dynamic.DH2026.Theorem7_2
 public import DeHeide2026Dynamic.DH2026.Theorem7_3
 public import DeHeide2026Dynamic.ForLMLExplore.EValues.Merging.ProcessMerger
+public import DeHeide2026Dynamic.ForLMLExplore.EValues.Merging.ProjectiveFamily
 public import DeHeide2026Dynamic.ForLMLExplore.EValues.MultipleTesting.ProjectiveCollection

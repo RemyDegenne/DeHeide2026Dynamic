@@ -6,6 +6,7 @@ Authors: Remy Degenne
 module
 
 public import DeHeide2026Dynamic.DH2026.Defs
+public import DeHeide2026Dynamic.ForLMLExplore.EValues.Merging.ProjectiveFamily
 
 /-!
 # Corollary 4.13: symmetry is impossible on an open-ended horizon
@@ -41,6 +42,15 @@ theorem corollary_4_13 {F : (S : Finset ι) → (S → ℝ≥0∞) → ℝ≥0�
     (Infinite ι → ∀ S : Finset ι, S.Nonempty → ∀ x : S → ℝ≥0, F S (fun i ↦ x i) = 1) ∧
       ∀ [Fintype ι], ∃ c : ℝ≥0∞, c * Fintype.card ι ≤ 1 ∧ ∀ S : Finset ι, S.Nonempty →
         ∀ x : S → ℝ≥0, F S (fun i ↦ x i) = (1 - S.card * c) + c * ∑ i : S, (x i : ℝ≥0∞) := by
-  sorry
+  replace hadm (S : Finset ι) (hS : S.Nonempty) : IsAdmissibleEMerging (F S) :=
+    isAdmissible_isProcessMerger_iff_isAdmissibleEMerging.1 (hadm S hS)
+  replace hcoh (S : Finset ι) (i : ι) (hi : i ∈ S) (x : ℝ≥0) :=
+    hcoh {i} S (Finset.singleton_nonempty i) (Finset.singleton_subset_iff.2 hi) fun _ ↦ x
+  replace hsymm (S : Finset ι) (σ : Equiv.Perm S) (x : S → ℝ≥0) :
+      F S (fun i ↦ x (σ i)) = F S fun i ↦ x i := hsymm S σ fun i ↦ x i
+  refine ⟨fun _ S hS x ↦ eq_one_of_symmetric_of_infinite hadm hcoh hsymm hS x, fun {_} ↦ ?_⟩
+  obtain ⟨c, hc, hF⟩ := exists_const_weight_of_symmetric hadm hcoh hsymm
+  refine ⟨c, by simpa [mul_comm] using hc, fun S hS x ↦ ?_⟩
+  simp [hF S hS, weightedCertificate_def, Finset.mul_sum]
 
 end DeHeide2026Dynamic

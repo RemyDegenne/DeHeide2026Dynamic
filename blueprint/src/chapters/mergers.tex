@@ -14,9 +14,12 @@ $\lambda_0 + \sum_k \lambda_k x_k$ with $\sum_{k \ge 0} \lambda_k = 1$ \cite[The
 \end{theorem}
 
 \begin{proof}
-\cite[proof of Theorem 4.2]{dH26}: stopped values of e-processes are e-values; conversely, embed
-e-values as processes equal to $1$ at time $0$ and constant from time $1$, on the space of the
-joint law. Wang's characterization is LMLExplore's \texttt{IsEMerging.exists\_le\_add\_sum\_mul}.
+\leanok
+\uses{lem:process-merger-emerging}
+\cite[proof of Theorem 4.2]{dH26}: stopped values of e-processes are e-values; conversely, e-values
+are e-processes that are constant in time, for the constant filtration
+(Lemma~\ref{lem:process-merger-emerging}). Wang's characterization is LMLExplore's
+\texttt{isAdmissibleEMerging\_iff}.
 \end{proof}
 
 \begin{proposition}
@@ -30,7 +33,10 @@ arrival gives a projectively consistent dynamic intersection e-process collectio
 \end{proposition}
 
 \begin{proof}
-Definition 4.1 for the intersection null; dormant coordinates equal $1$ and padding is neutral.
+\leanok
+\uses{lem:process-merger-emerging, lem:merged-collection}
+Lemma~\ref{lem:merged-collection}: Definition 4.1 for the intersection null; dormant coordinates
+equal $1$ and padding is neutral.
 \end{proof}
 
 \begin{theorem}
@@ -44,9 +50,11 @@ unique global weights with $\sum_i w_i \le 1$, read from the singletons, and is 
 \end{theorem}
 
 \begin{proof}
-\uses{thm:process-merger}
-Theorem~\ref{thm:process-merger} gives horizon-specific weights; padding and coherence give
-$\sum_{i \in B} (w_{i,S} - w_{i,B})(x_i - 1) \ge 0$ for every $x$, so the differences vanish.
+\leanok
+\uses{lem:process-merger-emerging, thm:rigidity-emerging}
+Theorem~\ref{thm:rigidity-emerging}, with the coherence for singletons $B$: Wang's theorem gives
+horizon-specific weights, and padding one coordinate gives $(w_{i,S} - w_{i,\{i\}})(x - 1) \ge 0$
+for every $x \ge 0$, so the differences vanish.
 \end{proof}
 
 \begin{corollary}
@@ -60,9 +68,10 @@ e-process collection, under arbitrary dependence \cite[Corollary 4.10]{dH26}.
 \end{corollary}
 
 \begin{proof}
-\uses{prop:projective-merger, thm:process-merger}
-The weighted means are pointwise mergers (LMLExplore's \texttt{isEMerging\_add\_sum\_mul} and
-Theorem~\ref{thm:process-merger}); Proposition~\ref{prop:projective-merger}.
+\leanok
+\uses{lem:weighted-collection}
+Lemma~\ref{lem:weighted-collection}: the weighted certificates are e-merging, and neutral
+coordinates contribute nothing.
 \end{proof}
 
 \begin{proposition}
@@ -74,7 +83,9 @@ The horizon effect with three hypotheses \cite[Example 4.11]{dH26}.
 \end{proposition}
 
 \begin{proof}
-Arithmetic.
+\leanok
+\uses{lem:weighted-padding}
+Arithmetic for the horizon $\{1\}$; Lemma~\ref{lem:weighted-padding} for the two larger ones.
 \end{proof}
 
 \begin{proposition}
@@ -103,6 +114,8 @@ weight $c \le 1/M$ on a universe of size $M$ \cite[Corollary 4.13]{dH26}.
 \end{corollary}
 
 \begin{proof}
-\uses{thm:rigidity}
-Symmetry makes the global weights of Theorem~\ref{thm:rigidity} equal; summability.
+\leanok
+\uses{lem:process-merger-emerging, lem:rigidity-symmetric}
+Lemma~\ref{lem:rigidity-symmetric}: symmetry makes the global weights of Theorem~\ref{thm:rigidity}
+equal; summability.
 \end{proof}

@@ -55,7 +55,10 @@ status:
     DeHeide2026Dynamic/DH2026/, listed in alignment.statements with their blueprint labels.
     Library-shaped definitions (projective consistency, horizon closure, canonical hulls,
     pointwise e-process mergers, neutral padding, weighted certificates) are in ForLMLExplore/.
-  sorry_count: 30
+    Phase 2: Section 4 except Proposition 4.12 (2026-12-12): Theorems 4.2 and 4.8, Proposition 4.7,
+    Corollaries 4.10 and 4.13 and Example 4.11 are proved, with their library forms for e-merging
+    functions in ForLMLExplore/EValues/Merging/.
+  sorry_count: 24
   sorry_in_definitions: 0
 
 automation:
@@ -196,30 +199,30 @@ alignment:
     - source: "thm:process-merger — Theorem 4.2"
       lean: "DeHeide2026Dynamic.theorem_4_2"
       module: "DeHeide2026Dynamic.DH2026.Theorem4_2"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "Measurable maps on [0, ∞]^K compared at finite points, where the paper has increasing maps on [0, ∞)^K."
     - source: "prop:projective-merger — Proposition 4.7"
       lean: "DeHeide2026Dynamic.proposition_4_7"
       module: "DeHeide2026Dynamic.DH2026.Proposition4_7"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "Padding equality also at infinite arguments."
     - source: "thm:rigidity — Theorem 4.8"
       lean: "DeHeide2026Dynamic.theorem_4_8"
       module: "DeHeide2026Dynamic.DH2026.Theorem4_8"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "Mergers on [0, ∞]^S; coherence and the conclusion at finite points."
     - source: "cor:weighted-projective — Corollary 4.10"
       lean: "DeHeide2026Dynamic.corollary_4_10"
       module: "DeHeide2026Dynamic.DH2026.Corollary4_10"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "ex:three-hypotheses — Example 4.11"
       lean: "DeHeide2026Dynamic.example_4_11"
       module: "DeHeide2026Dynamic.DH2026.Example4_11"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "prop:projective-adjustment — Proposition 4.12"
       lean: "DeHeide2026Dynamic.proposition_4_12"
@@ -229,7 +232,7 @@ alignment:
     - source: "cor:symmetric-no-go — Corollary 4.13"
       lean: "DeHeide2026Dynamic.corollary_4_13"
       module: "DeHeide2026Dynamic.DH2026.Corollary4_13"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: "Infinitely many hypotheses instead of countably infinitely many."
     - source: "prop:shared-control — Proposition 5.1"

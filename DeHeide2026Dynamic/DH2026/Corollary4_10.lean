@@ -6,6 +6,7 @@ Authors: Remy Degenne
 module
 
 public import DeHeide2026Dynamic.DH2026.Defs
+public import DeHeide2026Dynamic.ForLMLExplore.EValues.Merging.ProjectiveFamily
 
 /-!
 # Corollary 4.10: the globally weighted projective collection
@@ -37,6 +38,7 @@ theorem corollary_4_10 {M : ι → ℕ → Ω → ℝ≥0∞}
     (hdormant : ∀ i t, i ∉ I t → ∀ ω, M i t ω = 1) {w : ι → ℝ≥0∞} (hw : ∑' i, w i ≤ 1) :
     IsDynamicECollection (fun S t ω ↦ weightedCertificate w (fun i ↦ M i t ω) S) H ℱ ∧
       IsProjective (fun S t ω ↦ weightedCertificate w (fun i ↦ M i t ω) S) I ℱ := by
-  sorry
+  exact ⟨isDynamicECollection_weightedCertificate hM hw,
+    isProjective_weightedCertificate hdormant hw⟩
 
 end DeHeide2026Dynamic
